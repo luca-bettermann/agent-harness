@@ -14,7 +14,7 @@ They hold in every domain we work in: code, documentation, tests, tasks and work
 
 **Self-correcting.** Rules aren't always followed, so whoever finds a violation repairs it: within their task they fix it, otherwise they add it to the owner's open issue, or open one if none fits. The start and end of every project check the work against the doctrine.
 
-**Predictable behavior.** Work moves on events and states its outcome: a wait ends on a result, a refusal or a stop, never on elapsed time alone, and has a live waiter: whoever waits keeps running until it ends, or hands the wait to someone who does; what is unknown is reported as unknown; a default lives with its owner, and a deviation reports itself.
+**Predictable behavior.** Work moves on events and states its outcome: a wait ends on a result, a refusal or a stop, never on elapsed time alone, and has a live waiter: whoever waits keeps running until it ends, or hands the wait to someone who does; what is unknown is reported as unknown; a default lives with its owner, and a deviation reports itself, and a deliberate one is marked where it lives (a code comment, doc note or ADR) with its ruling or reason, so a later audit keeps it.
 
 ## Hard limits
 

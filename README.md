@@ -10,7 +10,7 @@ The harness is split into independent axes, each with one owner: knowledge, task
 
 ## Flow
 
-1. Explore in the conversation (`/wayfinder`, `/grill-me`, `/research`); nothing goes to the tracker yet.
+1. Explore in the conversation (`/wayfinder`, `/grilling`, `/research`); nothing goes to the tracker yet.
 2. `/to-spec`, then `/to-tickets`: the project and its issues.
 3. `/implement-spec`: one subagent per unblocked issue, one review of the project branch.
 4. "Update knowledge": the project's last issue, run with the operator.

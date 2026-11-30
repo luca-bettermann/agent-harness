@@ -25,15 +25,20 @@ if [ -n "$inst" ]; then
   inst=$(cd "$(dirname "$inst")" && pwd)/$(basename "$inst")
 fi
 
-# Build: AGENTS, hooks, launcher, knowledge, and the skills with their addenda appended.
+# Build: AGENTS, hooks, launcher, knowledge, and the skills with their addenda appended; engineering/skills.conf drops some and frees some for agents.
 rm -rf "$dst.new"
 mkdir -p "$dst.new/skills"
 cp -r "$src/AGENTS.md" "$src/hooks" "$src/bin" "$src/knowledge" "$dst.new/"
 for d in "$src"/upstream/skills/engineering/*/ "$src"/upstream/skills/productivity/*/ "$src"/engineering/*/ "$src"/knowledge/*/; do
   n=$(basename "$d")
   [ -f "$d/SKILL.md" ] || continue
+  grep -qx "drop $n" "$src/engineering/skills.conf" && continue
   if [ -e "$dst.new/skills/$n" ]; then die "two skills named $n (second: $d)"; fi
   cp -r "$d" "$dst.new/skills/$n"
+  # engineering/skills.conf: an invocable skill loses the upstream flag that hides it from agents.
+  if grep -qx "invocable $n" "$src/engineering/skills.conf"; then
+    sed -i.bak '2,/^---$/{/^disable-model-invocation: true$/d;}' "$dst.new/skills/$n/SKILL.md" && rm "$dst.new/skills/$n/SKILL.md.bak"
+  fi
   a="$src/engineering/addenda/$n.md"
   if [ -f "$a" ]; then printf '\n' >> "$dst.new/skills/$n/SKILL.md"; cat "$a" >> "$dst.new/skills/$n/SKILL.md"; fi
 done

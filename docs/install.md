@@ -11,7 +11,7 @@ Everything is written under the workspace root; a root that contains `$HOME` is 
 | `.claude/skills/`, `.agents/skills/` | links to the skills, for Claude Code and Codex |
 | `.claude/settings.json`, `.codex/hooks.json` | the `load-skills.sh` hook for Claude Code and Codex on `UserPromptSubmit`, `SubagentStart` and `SessionStart` after compaction or resume (AGENTS and INSTANCE come back by themselves); both also get `skill-gate.sh` on `SessionStart` (compact or resume), `PreToolUse` and `PostToolUse`, Claude Code on `SubagentStart` too; both get `command-guard.sh` on `PreToolUse`. Earlier entries pointing into `.agent-harness/hooks/` are replaced; other settings stay. Codex runs them once the account has reviewed them: the first Codex session below the root asks once ("Trust all and continue"). |
 
-An entry file it didn't write, or one edited since, is moved aside as `*.pre-harness` (numbered when one exists); a skill or INSTANCE link it didn't make is left alone with a warning. `setup-matt-pocock-skills` is installed like the other upstream skills; run it to generate an installation's `docs/agents/`.
+An entry file it didn't write, or one edited since, is moved aside as `*.pre-harness` (numbered when one exists); a skill or INSTANCE link it didn't make is left alone with a warning. Which upstream skills are skipped or opened to agents is listed in [`engineering/skills.conf`](../engineering/skills.conf) ([ADR 0011](adr/0011-skill-selection-by-manifest.md)); an installation writes its `docs/agents/` by hand.
 
 ## Why the launcher
 

@@ -11,3 +11,4 @@
   2. **Ownership and size:** one owner per fact, the seams and dependency direction across repositories, and a size budget per module; a module meets its budget or names the requirement that sets its size.
 
   For levels 1 and 2, the strongest model of each vendor INSTANCE names designs independently (`codebase-design`'s design-it-twice); the orchestrator synthesizes and the operator grills the synthesis. The report shows the target module map, its gap to the current maps and the migration order, and names the local candidates the target absorbs; only the others continue in the local flow. At `/to-spec` the migration order becomes the project's tickets, and the audit and refactor issues the target absorbs become Duplicates of them.
+- **Report:** load `design-report` and publish the review as its page, with inline SVG for the before/after diagrams; this replaces the temp file, Tailwind and Mermaid above.

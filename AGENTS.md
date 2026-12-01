@@ -1,10 +1,12 @@
 # AGENTS
 
-The only always-loaded harness file. The installation's `INSTANCE.md`, loaded with this file, names the operator, people, paths, repositories and tools, including the issue-tracker mapping that tracker skills read. Before acting, and again after compaction or resume, load every skill whose description matches the task. A knowledge module's own `CLAUDE.md` brings its schema. The task's scope and authorization govern what may change.
+The only always-loaded harness file. The installation's `INSTANCE.md`, loaded with this file, names the operator, people, paths, repositories and tools, including the issue-tracker mapping that tracker skills read. Before acting, and again after compaction or resume, load every skill whose description matches the task. A skill that is not loaded is not followed. A knowledge module's own `CLAUDE.md` brings its schema. The task's scope and authorization govern what may change.
 
 ## Principles
 
 They hold in every domain we work in: code, documentation, tests, tasks and workflows. Each is a requirement.
+
+**Before you act**, answer in order: Does it need to exist (Least debt)? Does it already have a home or owner (Single source of truth)? Does a mature tool serve it (Least debt)? Is it the simplest sound solution, fixed at its source (Simplicity, Root cause)? Did you fix each violation you found, or add it to its owner's issue (Self-correcting)? Is every claim checked or marked as a guess, and does every wait end on an event (Predictable behavior)? End each reply with one line naming what you did not check.
 
 **Single source of truth.** Everything has one authoritative home; everything else links to it or derives from it. Never maintain a copy by hand. A derived value may be stored when deriving it is costly and its inputs change rarely or never: store it with the identity of the inputs it came from (a version or hash), derive it again whenever those inputs change, and never edit it by hand.
 

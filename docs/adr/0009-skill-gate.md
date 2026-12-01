@@ -16,5 +16,15 @@ Primary source: [hooks reference](https://code.claude.com/docs/en/hooks), checke
 Primary sources: [hooks page](https://developers.openai.com/codex/hooks) and `codex-cli 0.169.0`.
 
 - Codex has no `Skill` tool and no skill-load event; the model loads a skill by reading its `SKILL.md`. PreToolUse and PostToolUse carry `tool_input` (`tool_input.command` for shell, the arguments for other function tools), so the gate treats a call whose input contains `SKILL.md` as the load: it allows that call and clears the mark. Run with `--codex`, which turns this rule on.
-- Codex's PreToolUse and PostToolUse documentation lists no `agent_id`, and subagent hooks report the parent's `session_id`. A mark made at SubagentStart could not be matched to the subagent's tool calls and would block the parent instead. Codex therefore gates SessionStart (compact or resume) only; its subagents keep the reminder.
+- Codex's PreToolUse and PostToolUse documentation lists no `agent_id`, and subagent hooks report the parent's `session_id`. A mark made at SubagentStart could not be matched to the subagent's tool calls and would block the parent instead. Codex therefore gates SessionStart only; its subagents keep the reminder.
 - The docs call tool hooks "a useful guardrail, not a complete enforcement boundary": a `SKILL.md` mention inside an unrelated command also clears the mark, and hosted tools do not reach the hooks.
+
+## One doctrine hook (2026-12-01)
+
+Luca, Q433: "design it exactly like ponytail, only that the questions are our principles?"; "yes, so extend the hooks that we already have? do we have duplication between the hooks? please apply our principles on our hooks to figure out the correct structure"; Q450: "ok". [Ponytail](https://github.com/DietrichGebert/ponytail) injects its ruleset at SessionStart (startup, resume, clear, compact) and SubagentStart, nothing per prompt, no Stop hook.
+
+- `load-skills.sh` and `skill-gate.sh` read the same events and shared the record of loaded skills, so they are one script, `hooks/doctrine.sh`, wired once per event by `install.sh`.
+- Every text it emits is extracted from AGENTS, never written in the hook: the skill rule ("Before acting, ..."), which is also the gate's refusal, and the ladder ("Before you act, ...": one question per principle, then a line naming what was not checked). `--check` fails when either is missing or an emitted line is not in AGENTS.
+- SessionStart (startup, resume, clear, compact) and SubagentStart inject the rule and the ladder and mark the gate; `clear` now marks too. UserPromptSubmit injects the rule and the `Loaded: ... Not loaded: ...` line.
+- Deliberate departures from ponytail: the ladder is not repeated per prompt, where only the skill rule and the names line come back; the skill gate stays, since a reminder alone was ignored (DEV-624).
+- Unknown: whether Codex fires SubagentStart and SessionStart with source `clear`; the wiring is the same for both clients, so it takes effect wherever Codex does.

@@ -1,6 +1,6 @@
 ---
 name: design-report
-description: Design report, a published visual page that shows a proposal for sign-off. Use when writing or updating a project spec, when an issue's design changes the architecture and needs the operator's sign-off, or when a skill asks for a visual report.
+description: Design report or project report, a published visual page that shows a proposal for sign-off. Use when writing or updating a project spec, when an issue's design changes the architecture and needs the operator's sign-off, or when a skill asks for a visual report.
 ---
 
 A design report is one published page that lets a cold reader see a proposal and sign it off: diagrams first, prose short. It is the overview of its project or issue.

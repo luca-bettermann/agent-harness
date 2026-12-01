@@ -1,6 +1,6 @@
 # The skill gate refuses tools until a skill is loaded, in both clients
 
-After a compaction an agent ignored the reminder from `load-skills.sh` and worked without its skills (DEV-624, Luca 2026-11-19: "we need a hook for this"). `skill-gate.sh` turns the rule into a refusal: SessionStart (compact or resume) and SubagentStart mark the session or agent "skills pending", PreToolUse denies every tool except the one that loads a skill while the mark exists, and that load clears the mark. The mark is a file under a per-user temp folder, keyed by `session_id` and, inside a subagent, `agent_id`. The reminder stays as it is.
+After a compaction an agent ignored the reminder from `load-skills.sh` and worked without its skills (DEV-624, Luca 2026-11-19: "we need a hook for this"). `skill-gate.sh` turns the rule into a refusal: SessionStart (startup, compact or resume; startup added in DEV-873 after fresh sessions worked ungated) and SubagentStart mark the session or agent "skills pending", PreToolUse denies every tool except the one that loads a skill while the mark exists, and that load clears the mark. The mark is a file under a per-user temp folder, keyed by `session_id` and, inside a subagent, `agent_id`. The reminder stays as it is, plus one line of loaded and not-loaded skill names (DEV-873): the gate records each skill name loaded since the last mark, and `load-skills.sh` prints the line from that record and the installed skills.
 
 ## Claude Code
 

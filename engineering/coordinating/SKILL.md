@@ -18,7 +18,7 @@ The operator switches it on and off. While it is on, engineering's _Stop only fo
 
 A review finding or audit row is a candidate, not a task (AGENTS, Least debt), and a question to the operator is a proposal. Both carry one case: the real, current need and its source (what goes wrong, how likely, physical, data or cosmetic); the prior art checked (reference implementations, existing owners, mature tools); the options, no change among them; verified facts apart from marked guesses; and the recommendation, the simplest sound option. The coordinator triages a finding this way before dispatching it, and asks the operator when the operator handles it or may bend a rule for this case (a red Stop beside a blue Pause). The brief carries the triage. When a round only finds the next edge of the previous fix, the loop ends and the remaining rows go to the operator.
 
-Before accepting a builder's work, the coordinator checks the skills its report names against what the diff touched (a web UI needs frontend, code needs engineering) and sends a gap back to the builder.
+Before accepting a builder's work, the coordinator checks the skills its report names against what the diff touched (a web UI needs frontend, code needs engineering) and sends a gap back to the builder. At a project's start and end it confirms the two closing issues of `issue-tracker`'s Project start step exist, and the project counts as Completed only when both are Done.
 
 ## Operator words
 

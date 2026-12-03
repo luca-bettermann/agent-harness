@@ -1,44 +1,59 @@
 # agent-harness
 
-A harness for coding and research agents (Claude Code, Codex): shared principles, workflow skills and a knowledge schema, installed into one workspace. Built on [Matt Pocock's skills](https://github.com/mattpocock/skills), kept unchanged in `upstream/`; our short additions to them live in [`engineering/addenda/`](engineering/addenda/). An installation maps the skills onto its infrastructure in its own `docs/agents/` and names its people, paths and tools in its `INSTANCE.md`.
+Give your agents rules, memory, a clear task and eyes. A starting point for teams of people and coding agents: four buckets, six arrows, and three skills that close the loop.
 
-The harness is split into independent axes, each with one owner: knowledge, task management, repository workspace, code structure, doctrine and agent execution. Any tool behind an axis can be replaced without touching the others ([Concept](docs/concept.md)).
-
-- [Concept](docs/concept.md): axes and flow
-- [Install details](docs/install.md): what the installer writes and why the launcher
-- [Decisions](docs/adr/): why the harness works the way it does
-
-## Flow
-
-1. Explore in the conversation (`/wayfinder`, `/grilling`, `/research`); nothing goes to the tracker yet.
-2. `/to-spec`, then `/to-tickets`: the project and its issues.
-3. `/implement-spec`: one subagent per unblocked issue, one review of the project branch.
-4. "Update knowledge": the project's last issue, run with the operator.
-
-## Hooks
-
-Two hooks, wired by [`install.sh`](install.sh) for Claude Code and Codex. `hooks/doctrine.sh` brings AGENTS' skill rule and its "Before you act" questions to every session and subagent start, the skill rule and a `Loaded: ... Not loaded: ...` line to every prompt, and denies every tool but a skill load until a skill is loaded ([ADR 0009](docs/adr/0009-skill-gate.md)). `hooks/command-guard.sh` refuses the commands AGENTS forbids, naming the allowed form ([ADR 0010](docs/adr/0010-command-guard.md)). Each has `sh hooks/<name>.sh --check`. For Codex the installer trusts the workspace in the account's config; the first Codex session then asks once to trust the hooks.
-
-## Requirements
-
-An agent CLI ([Claude Code](https://claude.com/claude-code) or [Codex](https://github.com/openai/codex)), `git`, `jq`, a POSIX shell, and a folder of Markdown files; [uv](https://docs.astral.sh/uv/) for `emerge-map`. The installation chooses the rest: issue tracker, Git host with CI, Obsidian for reading knowledge modules, [vcs2l](https://github.com/ros-infrastructure/vcs2l) for many repositories.
-
-## Install
-
-```sh
-./install.sh /path/to/workspace /path/to/INSTANCE.md
+```mermaid
+flowchart LR
+  I["Instructions<br/>how work is done"]
+  K["Knowledge<br/>what is known"]
+  T["Tasks<br/>what is planned"]
+  C["Code<br/>what is built"]
+  I -. instruct .-> K & T & C
+  I -- learn --> I
+  K -- plan --> T
+  T -- implement --> C
+  C -- verify --> C
+  C -- close --> T
+  T -- promote --> K
 ```
 
-Then start agents below the workspace with `/path/to/workspace/.agent-harness/bin/claude` or `.../bin/codex`. On Linux the launcher runs the agent in its own systemd user scope with a memory cap (`AGENT_MEMORY_MAX`, else INSTANCE's line ``Agent memory cap: `<value>` ``, else 12G; no swap), so a runaway command is killed inside the cap and the agent keeps running (`sh tests/memory-cap.sh` proves it). Rerun the install after updating this checkout or installing another client.
+Without structure, more people create **silos** (knowledge split across heads) and more agents create **graveyards** (output piling up faster than anyone can check it). The harness answers both: share what the team needs in one home, and harness what agents produce with clear rules, small issues and checks.
 
-## Update upstream
+## Start
 
-Review Matt's changes, then:
+1. Click **Use this template** and create your team's repository.
+2. Install [Matt Pocock's skills](https://github.com/mattpocock/skills) and this repository's skills in your agent (see below).
+3. Write your mission at the top of `AGENTS.md`, set your Linear team in `docs/agents/issue-tracker.md`, and open `knowledge/` in Obsidian.
 
-```sh
-git subtree pull --prefix=upstream https://github.com/mattpocock/skills.git main --squash
+## The arrows
+
+| Arrow | From → to | Skill |
+| --- | --- | --- |
+| plan | Knowledge → Tasks | `grilling`, then `to-tickets` (Matt Pocock) |
+| implement | Tasks → Code | `implement` (Matt Pocock) |
+| verify | Code ⟲ | [`verify`](skills/verify/SKILL.md) |
+| close | Code → Tasks | [`close`](skills/close/SKILL.md) |
+| promote | Tasks → Knowledge | [`promote`](skills/promote/SKILL.md) |
+| learn | Instructions ⟲ | `retro` (Matt Pocock) |
+
+Every skill is a short checklist a person can follow too; an agent only makes the loop faster.
+
+## Layout
+
 ```
+AGENTS.md        mission, rules, the arrow map
+knowledge/       Obsidian vault: index.md, glossary.md, raw/, personal/ (gitignored)
+docs/agents/     where the tracker and the domain docs live, for the skills
+verify/          gitignored: plots, renders and logs the agent looks at
+skills/          verify, close, promote
+```
+
+Your code goes wherever your language puts it; tests are the checks `verify` runs.
+
+## Credits
+
+Built on [Matt Pocock's skills](https://github.com/mattpocock/skills), which run plan, implement and learn. If the harness helps your team, a star helps others find it.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Matt Pocock's skills in `upstream/` keep their own MIT license.
+MIT, see [LICENSE](LICENSE).

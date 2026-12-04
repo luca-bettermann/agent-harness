@@ -3,18 +3,25 @@
 Give your agents rules, memory, a clear task and eyes. A starting point for teams of people and coding agents: four buckets, six arrows, and three skills that close the loop.
 
 ```mermaid
-flowchart LR
-  I["Instructions<br/>how work is done"]
-  K["Knowledge<br/>what is known"]
-  T["Tasks<br/>what is planned"]
-  C["Code<br/>what is built"]
-  I -. instruct .-> K & T & C
-  I -- learn --> I
-  K -- plan --> T
-  T -- implement --> C
-  C -- verify --> C
-  C -- close --> T
-  T -- promote --> K
+flowchart TB
+  subgraph rules[" "]
+    I["<b>Instructions</b><br/>how work is done"]
+    I -- learn --> I
+  end
+  subgraph work[" "]
+    direction LR
+    K["<b>Knowledge</b><br/>what is known"]
+    T["<b>Tasks</b><br/>what is planned"]
+    C["<b>Code</b><br/>what is built"]
+    K -- plan --> T
+    T -- promote --> K
+    T -- implement --> C
+    C -- close --> T
+    C -- verify --> C
+  end
+  rules -. instruct .-> work
+  style rules fill:none,stroke-dasharray:4 4
+  style work fill:none,stroke-dasharray:4 4
 ```
 
 Without structure, more people create **silos** (knowledge split across heads) and more agents create **graveyards** (output piling up faster than anyone can check it). The harness answers both: share what the team needs in one home, and harness what agents produce with clear rules, small issues and checks.

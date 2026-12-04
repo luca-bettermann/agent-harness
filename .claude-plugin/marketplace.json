@@ -1,0 +1,13 @@
+{
+  "name": "agent-harness",
+  "owner": { "name": "Luca Bettermann" },
+  "description": "agent-harness skills as an installable plugin.",
+  "plugins": [
+    {
+      "name": "agent-harness",
+      "source": "./",
+      "description": "verify, close and promote: the arrows Matt Pocock's skills leave open.",
+      "category": "workflow"
+    }
+  ]
+}

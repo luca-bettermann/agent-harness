@@ -29,8 +29,49 @@ Without structure, more people create **silos** (knowledge split across heads) a
 ## Start
 
 1. Click **Use this template** and create your team's repository.
-2. Install [Matt Pocock's skills](https://github.com/mattpocock/skills) and this repository's skills in your agent (see below).
+2. Install [Matt Pocock's skills](https://github.com/mattpocock/skills) and this repository's skills in your agent (below).
 3. Write your mission at the top of `AGENTS.md`, set your Linear team in `docs/agents/issue-tracker.md`, and open `knowledge/` in Obsidian.
+
+Every agent reads `AGENTS.md`; `CLAUDE.md` only points Claude Code to it.
+
+### Install the skills
+
+Both plugins update themselves. Install each once per agent.
+
+<details open>
+<summary><strong>Claude Code</strong></summary>
+
+```bash
+claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin marketplace add luca-bettermann/agent-harness
+claude plugin install agent-harness@agent-harness
+```
+
+</details>
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+```bash
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
+codex plugin marketplace add luca-bettermann/agent-harness
+codex plugin add agent-harness@agent-harness
+```
+
+</details>
+
+<details>
+<summary><strong>Any other agent</strong> (Cursor, Copilot, Windsurf, OpenCode, …)</summary>
+
+```bash
+npx skills@latest add mattpocock/skills -a <agent>
+npx skills@latest add luca-bettermann/agent-harness -a <agent>
+```
+
+These are copies: update them with `npx skills@latest update`.
+
+</details>
 
 ## The arrows
 

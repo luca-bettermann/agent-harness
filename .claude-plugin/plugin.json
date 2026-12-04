@@ -1,0 +1,10 @@
+{
+  "name": "agent-harness",
+  "version": "0.1.0",
+  "description": "The verify, close and promote skills of agent-harness: four buckets, six arrows, one loop for teams of people and agents.",
+  "author": { "name": "Luca Bettermann" },
+  "repository": "https://github.com/luca-bettermann/agent-harness",
+  "license": "MIT",
+  "keywords": ["agents", "skills", "workflow", "verification", "knowledge"],
+  "skills": ["./skills/verify", "./skills/close", "./skills/promote"]
+}

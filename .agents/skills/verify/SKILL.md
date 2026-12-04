@@ -14,9 +14,11 @@ The issue's id names its folder: everything you generate to look at goes to `ver
    - **Structure**: the output has the right form. Types, schemas, file formats, counts.
    - **Output**: the output is right. Domain limits (plausible sizes, sums, units), a hand calculation, and often a **visual**: a plot, render or screenshot saved to `verify/<issue>/`, opened, and described in one sentence. Read logs and error output in full.
 
+   A criterion **judged by a person** gets its visual saved and described like any other; the person decides at review.
+
    A new check must fail when the criterion fails: where you can, run it once without the change and see it go red.
 3. **Run every check**, open every image in `verify/<issue>/` the change touched, and read the logs.
 4. **Fix and repeat** until every check passes and every image shows what the criterion expects.
 5. **Report on the issue**: each criterion with its check and result, and one line naming what was not checked.
 
-Done when every acceptance criterion has a check you ran and saw pass, and the report is on the issue.
+Done when every acceptance criterion has a check you ran and saw pass (for one judged by a person: its visual is saved and described), and the report is on the issue.

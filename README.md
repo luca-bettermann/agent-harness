@@ -24,7 +24,7 @@ flowchart TB
   style work fill:none,stroke-dasharray:4 4
 ```
 
-Without structure, more people create **context silos**: what one person knows often stays with that person. More agent use widens the **intent gap**: agents guess what you meant, and drift from it over time. The harness answers both with **a single, shared source of truth** and **an explicit, verifiable intent**. Work is transient, knowledge is persistent: what lasts is promoted, the rest is removed.
+Without structure, more people create **context silos**: what one person knows often stays with that person. More agent use widens the **intent gap**: agents guess what you meant, and drift from it over time. The harness answers both with **a single, shared source of truth** and **an explicit, verifiable intent**. Work is transient, results persist: merged code and promoted knowledge stay, the rest is removed.
 
 ## Start
 

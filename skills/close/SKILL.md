@@ -1,6 +1,7 @@
 ---
 name: close
-description: Close an issue once its work is merged. Use when a pull request merges, or when asked to close, finish or wrap up an issue.
+description: Close an issue once its work is merged: tick each criterion with its proof, file findings, name what to promote, remove what the issue created.
+disable-model-invocation: true
 ---
 
 # Close

@@ -6,7 +6,7 @@ Give your agents rules, memory, a clear task and eyes. A starting point for team
 flowchart TB
   subgraph rules[" "]
     I["<b>Instructions</b><br/>how work is done"]
-    I -- learn --> I
+    I -- retro --> I
   end
   subgraph work[" "]
     direction LR
@@ -24,7 +24,7 @@ flowchart TB
   style work fill:none,stroke-dasharray:4 4
 ```
 
-Without structure, more people create **silos** (knowledge split across heads) and more agents create **graveyards** (output piling up faster than anyone can check it). The harness answers both: share what the team needs in one home, and harness what agents produce with clear rules, small issues and checks.
+Without structure, more people create **context silos**: what the team knows is split across heads. More agents create **context drift**: what an agent works from moves away from what the team intends and what is true, because the intent never reached it, its output went unchecked, it read leftovers as current, or its session ran too long. The harness answers both: one home for what the team knows, and agents that start from a clear task, check their own work, and leave nothing behind. Nothing outlives its task unless you promote it.
 
 ## Start
 
@@ -75,16 +75,16 @@ These are copies: update them with `npx skills@latest update`.
 
 ## The arrows
 
-| Arrow | From → to | Skill |
-| --- | --- | --- |
-| plan | Knowledge → Tasks | `grilling`, then `to-tickets` (Matt Pocock) |
-| implement | Tasks → Code | `implement` (Matt Pocock) |
-| verify | Code ⟲ | [`verify`](skills/verify/SKILL.md) |
-| close | Code → Tasks | [`close`](skills/close/SKILL.md) |
-| promote | Tasks → Knowledge | [`promote`](skills/promote/SKILL.md) |
-| learn | Instructions ⟲ | `retro` (Matt Pocock) |
+| Arrow | From → to | Skill | Started by |
+| --- | --- | --- | --- |
+| plan | Knowledge → Tasks | `grilling`, then `to-tickets` (Matt Pocock) | you |
+| implement | Tasks → Code | `implement` (Matt Pocock) | you |
+| verify | Code ⟲ | [`verify`](skills/verify/SKILL.md) | the agent, in every iteration |
+| close | Code → Tasks | [`close`](skills/close/SKILL.md) | you |
+| promote | Tasks → Knowledge | [`promote`](skills/promote/SKILL.md) | you |
+| retro | Instructions ⟲ | `retro` (Matt Pocock) | you |
 
-Every skill is a short checklist a person can follow too; an agent only makes the loop faster.
+You start every arrow; the agent checks its own work. Every skill is a short checklist a person can follow too.
 
 ## Layout
 
@@ -100,7 +100,7 @@ Your code goes wherever your language puts it; tests are the checks `verify` run
 
 ## Credits
 
-Built on [Matt Pocock's skills](https://github.com/mattpocock/skills), which run plan, implement and learn. If the harness helps your team, a star helps others find it.
+Built on [Matt Pocock's skills](https://github.com/mattpocock/skills), which run plan, implement and retro. If the harness helps your team, a star helps others find it.
 
 ## License
 

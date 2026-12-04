@@ -2,7 +2,7 @@
 
 <!-- Mission: one short paragraph on what this team builds, for whom, and what "done" means for the whole project. -->
 
-Read this file at the start of every session. When a task matches an arrow below, load its skill before you act.
+Read this file at the start of every session. A person starts each arrow by typing its skill; run `verify` yourself, inside your work, before you call anything done.
 
 ## Map
 
@@ -15,14 +15,14 @@ Read this file at the start of every session. When a task matches an arrow below
 
 ## Arrows
 
-| Arrow | From → to | Skill |
-| --- | --- | --- |
-| plan | Knowledge → Tasks | `grilling`, then `to-tickets` |
-| implement | Tasks → Code | `implement` |
-| verify | Code ⟲ | `verify` |
-| close | Code → Tasks | `close` |
-| promote | Tasks → Knowledge | `promote` |
-| learn | Instructions ⟲ | `retro` |
+| Arrow | From → to | Skill | Started by |
+| --- | --- | --- | --- |
+| plan | Knowledge → Tasks | `grilling`, then `to-tickets` | person |
+| implement | Tasks → Code | `implement` | person |
+| verify | Code ⟲ | `verify` | agent, in every iteration |
+| close | Code → Tasks | `close` | person |
+| promote | Tasks → Knowledge | `promote` | person |
+| retro | Instructions ⟲ | `retro` | person |
 
 `grilling`, `to-tickets`, `implement` and `retro` come from [Matt Pocock's skills](https://github.com/mattpocock/skills); `verify`, `close` and `promote` from [agent-harness](https://github.com/luca-bettermann/agent-harness).
 

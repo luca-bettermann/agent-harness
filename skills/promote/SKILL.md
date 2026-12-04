@@ -1,6 +1,7 @@
 ---
 name: promote
-description: Move a lasting result, decision or source into the team's knowledge vault. Use for each Promote line of a closed issue, when a personal note is ready to share, or when asked to promote or document something.
+description: Move a lasting result, decision or source into the team's knowledge vault, from a closed issue's Promote lines or a personal note, so each fact has one home.
+disable-model-invocation: true
 ---
 
 # Promote

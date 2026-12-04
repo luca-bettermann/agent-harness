@@ -28,6 +28,6 @@ Read this file at the start of every session. A person starts each arrow by typi
 
 - **A single, shared source of truth.** Every fact has one home that everyone can reach. Pull before you start, push when you finish; link to the page that holds a fact, and write to `docs/` only through `promote`.
 - **An explicit, verifiable intent.** Work starts from an issue with acceptance criteria: one issue, one branch, one fresh session. Done means every criterion has a check you ran and looked at.
-- **Nothing outlives its task.** Everything you create carries its issue's id; `close` removes it, `promote` keeps what lasts.
+- **Tasks are transient.** Everything you create carries its issue's id. When the issue closes, `promote` moves what lasts to its one home, and `close` removes the rest.
 
 Secrets stay in your password manager or environment, never in files, issues or commits.

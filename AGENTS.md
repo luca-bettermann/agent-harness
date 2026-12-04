@@ -2,7 +2,7 @@
 
 <!-- Mission: one short paragraph on what this team builds, for whom, and what "done" means for the whole project. -->
 
-Read this file at the start of every session. A person starts each arrow by typing its skill; the work can be done by a person or an agent. Run `verify` yourself, in every iteration, before you call anything done.
+Read this file at the start of every session. A person starts each arrow by typing its skill; the work can be done by a person or an agent.
 
 ## Map
 
@@ -26,11 +26,8 @@ Read this file at the start of every session. A person starts each arrow by typi
 
 ## Principles
 
-- **Sync.** Pull before you start; commit and push when you finish.
-- **One issue, one branch, one fresh session.** Work outside the issue's scope becomes a new issue.
-- **Done means verified.** Every acceptance criterion has a check you ran and looked at; the proof goes on the issue.
-- **Nothing outlives its task.** Everything you create belongs to an issue and carries its id; `close` removes it, `promote` keeps what lasts.
-- **One home per fact.** Link to the page that holds it; write to `docs/` only through `promote`.
-- **Mature tools first.** Write your own code for the domain, and use an existing library for the rest.
-- **Fix the source.** A mistake that repeats changes this file or a skill (`retro`); keep this file short.
-- **Secrets** stay in your password manager or environment, never in files, issues or commits.
+- **A single, shared source of truth.** Every fact has one home that everyone can reach. Pull before you start, push when you finish; link to the page that holds a fact, and write to `docs/` only through `promote`.
+- **An explicit, verifiable intent.** Work starts from an issue with acceptance criteria: one issue, one branch, one fresh session. Done means every criterion has a check you ran and looked at.
+- **Nothing outlives its task.** Everything you create carries its issue's id; `close` removes it, `promote` keeps what lasts.
+
+Secrets stay in your password manager or environment, never in files, issues or commits.

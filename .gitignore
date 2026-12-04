@@ -1,3 +1,4 @@
 /verify/
 docs/personal/
 .obsidian/workspace*.json
+.env

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Close
 
-Tasks are transient. Close ends the issue and removes everything it made, except its commits and what is marked for `promote`.
+Work is transient, knowledge is persistent. Close ends the issue and removes everything it made, except its commits and what is marked for `promote`.
 
 1. **Read the issue** as `tasks/README.md` describes: its acceptance criteria and the `verify` report.
 2. **Tick each criterion** with a link to its proof: the report, a commit, a plot. A criterion without proof keeps the issue open; name it and stop.

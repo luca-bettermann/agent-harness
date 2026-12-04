@@ -4,7 +4,7 @@ description: Turn an idea into issues with acceptance criteria. First grill the 
 disable-model-invocation: true
 ---
 
-<!-- Built from Matt Pocock's skills 1.3.2 (https://github.com/mattpocock/skills, MIT, see ../LICENSE-mattpocock-skills): step 1 is skills/productivity/grilling, step 2 is skills/engineering/to-tickets. Changes: one skill in two steps; the tracker is tasks/README.md instead of /setup-matt-pocock-skills; local tickets live in tasks/ instead of .scratch/; issues get no triage label. -->
+<!-- Built from Matt Pocock's skills 1.3.2 (https://github.com/mattpocock/skills, MIT, see ../LICENSE-mattpocock-skills): step 1 is skills/productivity/grilling, step 2 is skills/engineering/to-tickets. Changes: one skill in two steps; a short path for small, clear work; the tracker is tasks/README.md instead of /setup-matt-pocock-skills; local tickets live in tasks/ instead of .scratch/; issues get no triage label. -->
 
 # Plan
 
@@ -13,6 +13,8 @@ Plan is where the intent gets written down. Every issue it publishes carries acc
 Read `tasks/README.md` first: it says where tasks live and how to publish them. Read `docs/index.md` for the pages on the topic.
 
 ## 1. Grill until the intent is clear
+
+If the intent is already clear and the work is small, state it in one sentence, ask the person to confirm, and go to step 2.
 
 Interview the person relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 

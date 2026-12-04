@@ -4,7 +4,7 @@ One skill per arrow of the environment. The team owns these copies: `retro` chan
 
 | Skill | Arrow | Built from | Our changes |
 | --- | --- | --- | --- |
-| [`plan`](plan/SKILL.md) | Knowledge → Tasks | Matt Pocock's `grilling`, then `to-tickets` | One skill in two steps; every issue gets checkable acceptance criteria; tracker from `tasks/README.md`. |
+| [`plan`](plan/SKILL.md) | Knowledge → Tasks | Matt Pocock's `grilling`, then `to-tickets` | One skill in two steps; a short path for small, clear work; every issue gets checkable acceptance criteria; tracker from `tasks/README.md`. |
 | [`implement`](implement/SKILL.md) | Tasks → Code | Matt Pocock's `implement`, with `tdd` (+ `tests.md`, `mocking.md`) and `code-review` as reference files | One issue per branch; `verify` in every iteration; review against `main` at the end. |
 | [`verify`](verify/SKILL.md) | Code ⟲ | ours | Checks per acceptance criterion, structure and output (often visual), in `verify/<issue>/`. |
 | [`close`](close/SKILL.md) | Code → Tasks | ours | Ticks criteria with proof, files findings, marks what to promote, removes the branch and `verify/<issue>/`. |

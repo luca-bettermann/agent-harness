@@ -1,6 +1,6 @@
 # agent-harness
 
-Give your agents rules, memory, a clear task and eyes. A starting point for teams of people and coding agents: four buckets, six arrows, and three skills that close the loop.
+Give your agents rules, memory, a clear task and eyes. A starting point for teams of people and coding agents: four buckets, six arrows, one skill per arrow.
 
 ```mermaid
 flowchart TB
@@ -24,83 +24,55 @@ flowchart TB
   style work fill:none,stroke-dasharray:4 4
 ```
 
-Without structure, more people create **context silos**: what the team knows is split across heads. More agents create **context drift**: what an agent works from moves away from what the team intends and what is true, because the intent never reached it, its output went unchecked, it read leftovers as current, or its session ran too long. The harness answers both: one home for what the team knows, and agents that start from a clear task, check their own work, and leave nothing behind. Nothing outlives its task unless you promote it.
+Without structure, more people create **context silos**: what one person knows often stays with that person. More agent use widens the **intent gap**: agents guess what you meant, and drift from it over time. The harness answers both with **a single, shared source of truth** and **an explicit, verifiable intent**. Tasks are transient: nothing outlives its task unless you promote it.
 
 ## Start
 
-1. Click **Use this template** and create your team's repository.
-2. Install [Matt Pocock's skills](https://github.com/mattpocock/skills) and this repository's skills in your agent (below).
-3. Write your mission at the top of `AGENTS.md`, set your Linear team in `docs/agents/issue-tracker.md`, and open `knowledge/` in Obsidian.
-
-Every agent reads `AGENTS.md`; `CLAUDE.md` only points Claude Code to it.
-
-### Install the skills
-
-Both plugins update themselves. Install each once per agent.
-
-<details open>
-<summary><strong>Claude Code</strong></summary>
-
-```bash
-claude plugin install mattpocock-skills@claude-plugins-official
-claude plugin marketplace add luca-bettermann/agent-harness
-claude plugin install agent-harness@agent-harness
-```
-
-</details>
+1. Click **Use this template** and create your team's repository. It can be private.
+2. Open it in your agent. Every agent reads `AGENTS.md` (Claude Code through `CLAUDE.md`) and the skills in `.agents/skills/` (Claude Code through the link `.claude/skills`). Nothing to install.
+3. Write your mission at the top of `AGENTS.md`, choose where tasks live in [`tasks/README.md`](tasks/README.md) (files in `tasks/` by default, or Linear), and open `docs/` in [Obsidian](https://obsidian.md).
 
 <details>
-<summary><strong>Codex</strong></summary>
+<summary><strong>Windows: Claude Code doesn't list the skills</strong></summary>
 
-```bash
-codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
-codex plugin marketplace add luca-bettermann/agent-harness
-codex plugin add agent-harness@agent-harness
+Git on Windows checks out the link `.claude/skills` as a plain text file unless symbolic links are enabled. Either turn on Developer Mode and clone with `git clone -c core.symlinks=true …`, or replace the file with a junction from the repository root:
+
+```bat
+del .claude\skills
+mklink /J .claude\skills .agents\skills
 ```
-
-</details>
-
-<details>
-<summary><strong>Any other agent</strong> (Cursor, Copilot, Windsurf, OpenCode, …)</summary>
-
-```bash
-npx skills@latest add mattpocock/skills -a <agent>
-npx skills@latest add luca-bettermann/agent-harness -a <agent>
-```
-
-These are copies: update them with `npx skills@latest update`.
 
 </details>
 
 ## The arrows
 
-| Arrow | From → to | Skill | Started by |
-| --- | --- | --- | --- |
-| plan | Knowledge → Tasks | `grilling`, then `to-tickets` (Matt Pocock) | you |
-| implement | Tasks → Code | `implement` (Matt Pocock) | you |
-| verify | Code ⟲ | [`verify`](skills/verify/SKILL.md) | the agent, in every iteration |
-| close | Code → Tasks | [`close`](skills/close/SKILL.md) | you |
-| promote | Tasks → Knowledge | [`promote`](skills/promote/SKILL.md) | you |
-| retro | Instructions ⟲ | `retro` (Matt Pocock) | you |
+| Arrow | From → to | Skill |
+| --- | --- | --- |
+| plan | Knowledge → Tasks | [`plan`](.agents/skills/plan/SKILL.md) |
+| implement | Tasks → Code | [`implement`](.agents/skills/implement/SKILL.md) |
+| verify | Code ⟲ | [`verify`](.agents/skills/verify/SKILL.md) |
+| close | Code → Tasks | [`close`](.agents/skills/close/SKILL.md) |
+| promote | Tasks → Knowledge | [`promote`](.agents/skills/promote/SKILL.md) |
+| retro | Instructions ⟲ | [`retro`](.agents/skills/retro/SKILL.md) |
 
-You start every arrow; the agent checks its own work. Every skill is a short checklist a person can follow too.
+A person starts each arrow by typing its skill, and the work can be done by a person or an agent: a skill says how, not who. Only `verify` runs on its own, in every iteration. [`.agents/skills/README.md`](.agents/skills/README.md) shows what each skill is built from.
 
 ## Layout
 
 ```
-AGENTS.md        mission, rules, the arrow map
-knowledge/       Obsidian vault: index.md, glossary.md, raw/, personal/ (gitignored)
-docs/agents/     where the tracker and the domain docs live, for the skills
-verify/          gitignored: plots, renders and logs the agent looks at
-skills/          verify, close, promote
+AGENTS.md        mission, principles, the arrow map
+CLAUDE.md        one line: @AGENTS.md
+.agents/skills/  one skill per arrow; .claude/skills links here
+docs/            Obsidian vault: index.md, raw/, personal/ (gitignored)
+tasks/           README.md says where tasks live; one file per issue when local
+verify/          gitignored: verify/<issue>/, removed by close
 ```
 
 Your code goes wherever your language puts it; tests are the checks `verify` runs.
 
 ## Credits
 
-Built on [Matt Pocock's skills](https://github.com/mattpocock/skills), which run plan, implement and retro. If the harness helps your team, a star helps others find it.
+`plan`, `implement` and `retro` are built from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT), and so is the tracker design in `tasks/README.md`. If the harness helps your team, a star helps others find it.
 
 ## License
 

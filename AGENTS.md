@@ -2,7 +2,7 @@
 
 <!-- Mission: one short paragraph on what this team builds, for whom, and what "done" means for the whole project. -->
 
-Read this file at the start of every session. A person starts each arrow by typing its skill; the work can be done by a person or an agent.
+A person starts each arrow by typing its skill; the work can be done by a person or an agent.
 
 ## Map
 
@@ -10,7 +10,7 @@ Read this file at the start of every session. A person starts each arrow by typi
 | --- | --- |
 | Instructions | this file; the skills in `.agents/skills/` |
 | Knowledge | `docs/`, an Obsidian vault: start at `docs/index.md` |
-| Tasks | where `tasks/README.md` says: files in `tasks/`, or Linear |
+| Tasks | where `tasks/README.md` says; files in `tasks/` by default |
 | Code | this repository; what you generate to look at goes to `verify/<issue>/` (gitignored) |
 
 ## Arrows
@@ -19,7 +19,7 @@ Read this file at the start of every session. A person starts each arrow by typi
 | --- | --- | --- |
 | plan | Knowledge → Tasks | [`plan`](.agents/skills/plan/SKILL.md) |
 | implement | Tasks → Code | [`implement`](.agents/skills/implement/SKILL.md) |
-| verify | Code ⟲ | [`verify`](.agents/skills/verify/SKILL.md), run by whoever does the work |
+| verify | Code ⟲ | [`verify`](.agents/skills/verify/SKILL.md), in every iteration and on the pull request |
 | close | Code → Tasks | [`close`](.agents/skills/close/SKILL.md) |
 | promote | Tasks → Knowledge | [`promote`](.agents/skills/promote/SKILL.md) |
 | retro | Instructions ⟲ | [`retro`](.agents/skills/retro/SKILL.md) |

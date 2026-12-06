@@ -1,24 +1,23 @@
 ---
 name: verify
-description: Build and run the checks that prove each acceptance criterion, structure and output, in every iteration. Use after each change that produces output, before calling work done, or when asked to check, test, plot or look at a result.
+description: Check work against its issue, every acceptance criterion and the repo's standards, and report whether it is ready to merge. Use after each change that produces output, before calling work done, and on a pull request before merging.
 ---
 
 # Verify
 
-An agent sees what its work does only when it looks. Verify turns each acceptance criterion into a check, runs it, and looks at the result.
+An agent sees what its work does only when it looks. Verify checks work against its issue, the same way at two moments: in every iteration, by whoever does the work; and on the pull request, by whoever merges it, or by an agent they start. Verify reports; merging belongs to `close`.
 
-The issue's id names its folder: everything you generate to look at goes to `verify/<issue>/` (gitignored), for example `verify/ENG-12/moment.png`.
+The input is the issue: inside `implement`, the issue being worked on; on a pull request, the issue it names. If none is named, ask. Everything you generate to look at goes to `verify/<issue>/` (gitignored), for example `verify/beam-03/moment.png`.
 
-1. **Map criteria to outputs.** For each acceptance criterion of the issue, name the output that shows it: a value, a file, a plot, a model, a response.
-2. **Build a check for each criterion**, with the project's own test runner and the test beside the code. Cover both sides:
-   - **Structure**: the output has the right form. Types, schemas, file formats, counts.
-   - **Output**: the output is right. Domain limits (plausible sizes, sums, units), a hand calculation, and often a **visual**: a plot, render or screenshot saved to `verify/<issue>/`, opened, and described in one sentence. Read logs and error output in full.
-
-   A criterion **judged by a person** gets its visual saved and described like any other; the person decides at review.
+1. **Criteria.** Give each acceptance criterion its agreed check, building any that is missing:
+   - a **test**, with the project's own test runner, beside the code;
+   - an **outcome check**: the output has the right form (types, schemas, file formats, counts) and is right (domain limits, a hand calculation, and often a **visual**: a plot, render or screenshot saved to `verify/<issue>/`, opened, and described in one sentence);
+   - **judged by a person**: save and describe the visual like any other; the person decides.
 
    A new check must fail when the criterion fails: where you can, run it once without the change and see it go red.
-3. **Run every check**, open every image in `verify/<issue>/` the change touched, and read the logs.
-4. **Fix and repeat** until every check passes and every image shows what the criterion expects.
-5. **Report on the issue**: each criterion with its check and result, and one line naming what was not checked.
+2. **Run every check**, open every image in `verify/<issue>/` the change touched, and read logs and error output in full.
+3. **Standards.** Read the diff since the branch left `main`: does it follow what the repo documents in `AGENTS.md` and `docs/`, and does everything in it belong to the issue? Work outside the issue is noted for the person.
+4. **Fix and repeat** while doing the work, until every check passes. On a pull request, list what fails instead.
+5. **Report on the issue**: each criterion with its check and result, the standards findings, one line naming what was not checked, and a verdict: **ready to merge** or **changes needed**.
 
-Done when every acceptance criterion has a check you ran and saw pass (for one judged by a person: its visual is saved and described), and the report is on the issue.
+Done when every acceptance criterion has a check you ran and saw pass (for one judged by a person: its visual is saved and described), the diff was read against the standards, and the report with its verdict is on the issue.

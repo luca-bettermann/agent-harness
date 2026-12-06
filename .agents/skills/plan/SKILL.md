@@ -4,7 +4,7 @@ description: Turn an idea into issues with acceptance criteria. First grill the 
 disable-model-invocation: true
 ---
 
-<!-- Built from Matt Pocock's skills 1.3.2 (https://github.com/mattpocock/skills, MIT, see ../LICENSE-mattpocock-skills): step 1 is skills/productivity/grilling, step 2 is skills/engineering/to-tickets. Changes: one skill in two steps; a short path for small, clear work; the tracker is tasks/README.md instead of /setup-matt-pocock-skills; local tickets live in tasks/ instead of .scratch/; issues get no triage label. -->
+<!-- Built from Matt Pocock's skills 1.3.2 (https://github.com/mattpocock/skills, MIT, see ../LICENSE-mattpocock-skills): step 1 is skills/productivity/grilling, step 2 is skills/engineering/to-tickets. Changes: one skill in two steps; a short path for small, clear work; the tracker is tasks/README.md instead of /setup-matt-pocock-skills; local tickets live in tasks/ instead of .scratch/; issues get no triage label; facts are looked up directly, not by a sub-agent. -->
 
 # Plan
 
@@ -38,7 +38,7 @@ Word each question so "yes" accepts your recommended answer.
 
 Each round the person answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
-Finding _facts_ is your job, never the person's. When a frontier question needs a fact from the environment (files, docs, tools), dispatch a sub-agent with a fresh context window to find it; don't ask for anything you could look up yourself. Don't block on it: only the questions downstream of a running exploration wait for it; ask the rest of the frontier now. The _decisions_ are the person's: put each to them and wait.
+Finding _facts_ is your job, never the person's. When a frontier question needs a fact from the environment (files, docs, tools), look it up yourself; don't ask for anything you could look up. Only the questions downstream of a lookup wait for it; ask the rest of the frontier now. The _decisions_ are the person's: put each to them and wait.
 
 Grilling is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed, and the person confirms you share the same understanding.
 
@@ -88,7 +88,7 @@ Iterate until the person approves the breakdown.
 
 ### Publish
 
-Publish the approved issues as `tasks/README.md` describes, in dependency order (blockers first) so each issue's blocking edges can reference real identifiers. On a tracker with native blocking links (Linear), use them.
+Publish the approved issues as `tasks/README.md` describes, in dependency order (blockers first) so each issue's blocking edges can reference real identifiers.
 
 Avoid specific file paths or code snippets in issues: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (a state machine, a schema, a type shape), inline the decision-rich part and note that it came from a prototype.
 

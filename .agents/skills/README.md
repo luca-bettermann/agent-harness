@@ -5,13 +5,17 @@ One skill per arrow of the environment. The team owns these copies: `retro` chan
 | Skill | Arrow | Built from | Our changes |
 | --- | --- | --- | --- |
 | [`plan`](plan/SKILL.md) | Knowledge → Tasks | Matt Pocock's `grilling`, then `to-tickets` | One skill in two steps; a short path for small, clear work; every issue gets checkable acceptance criteria; tracker from `tasks/README.md`. |
-| [`implement`](implement/SKILL.md) | Tasks → Code | Matt Pocock's `implement`, with `tdd` (+ `tests.md`, `mocking.md`) and `code-review` as reference files | One issue per branch; checks agreed per criterion before building (tests or outcome checks); `verify` in every iteration; review against `main` at the end. |
-| [`verify`](verify/SKILL.md) | Code ⟲ | ours | Checks per acceptance criterion, structure and output (often visual), in `verify/<issue>/`; some criteria are judged by a person. |
-| [`close`](close/SKILL.md) | Code → Tasks | ours | Checks the work is merged; ticks criteria with proof, files findings, marks what to promote, removes the branch and `verify/<issue>/`. |
+| [`implement`](implement/SKILL.md) | Tasks → Code | Matt Pocock's `implement`, with `tdd` as a reference file | One issue per branch; checks agreed per criterion before building (tests or outcome checks); `verify` in every iteration; ends at an open pull request. |
+| [`verify`](verify/SKILL.md) | Code ⟲ | ours | Checks the work against its issue, criteria and standards, in every iteration and on the pull request; some criteria are judged by a person; reports a verdict, never merges. |
+| [`close`](close/SKILL.md) | Code → Tasks | ours | Checks the work is merged; ticks criteria with proof, reports findings to the person, marks what to promote, removes the branch and `verify/<issue>/`. |
 | [`promote`](promote/SKILL.md) | Tasks → Knowledge | ours | Moves what lasts into `docs/`, then retires its source. |
-| [`retro`](retro/SKILL.md) | Instructions ⟲ | Matt Pocock's `retro`, with `writing-for-agents` as reference files | Targets this repo's `AGENTS.md` and skills; applies the accepted changes. |
+| [`retro`](retro/SKILL.md) | Instructions ⟲ | Matt Pocock's `retro`, with `writing-for-agents` as a reference file | Targets this repo's `AGENTS.md`, skills and `tasks/README.md`; applies the accepted changes. |
 
 The tracker file [`tasks/README.md`](../../tasks/README.md) follows Matt Pocock's issue-tracker design: the skills stay the same, and that one file says where tasks live.
+
+## What belongs here
+
+These skills hold only what every team needs, whatever its tools: the six arrows, the three principles, the tracker interface, the checks per criterion. A step that only makes sense for an agent, or for one team's setup (the tracker tool, models, CI, review depth, domain rules), is added by that team through `retro`, where it acts: in the skill it concerns, in `tasks/README.md`, or in `AGENTS.md`.
 
 ## Credit
 

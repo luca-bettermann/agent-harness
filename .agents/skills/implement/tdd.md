@@ -1,4 +1,4 @@
-<!-- From Matt Pocock's skills 1.3.2 (https://github.com/mattpocock/skills, MIT, see ../LICENSE-mattpocock-skills): skills/engineering/tdd/SKILL.md. Frontmatter removed; GLOSSARY.md and ADRs point to docs/; the codebase-design reference is dropped. -->
+<!-- From Matt Pocock's skills 1.3.2 (https://github.com/mattpocock/skills, MIT, see ../LICENSE-mattpocock-skills): skills/engineering/tdd/SKILL.md. Frontmatter removed; GLOSSARY.md and ADRs point to docs/; the codebase-design reference, tests.md and mocking.md are dropped. -->
 
 # Test-Driven Development
 
@@ -10,7 +10,6 @@ When exploring the codebase, read the pages in `docs/` on the area so test names
 
 Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't. A good test reads like a specification: "user can checkout with valid cart" tells you exactly what capability exists, and it survives refactors because it doesn't care about internal structure.
 
-See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
 
 ## Seams: where tests go
 
@@ -30,4 +29,4 @@ Ask: "What's the public interface, and which seams should we test?" Give each pr
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
-- **Refactoring is not part of the loop.** It belongs to the review stage (see [code-review.md](code-review.md)), not the red → green implementation cycle.
+- **Refactoring is not part of the loop.** It comes after green, not the red → green implementation cycle.

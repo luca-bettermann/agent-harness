@@ -12,7 +12,7 @@ The person has asked for a **retrospective**. You are suggesting improvements to
 
 ## Steps
 
-When the person names a change directly (another tracker, a new rule), do step 1, then go to step 5.
+When the person names a change directly (another tracker, a new rule), do step 1, then show the change (step 4) and apply it once accepted (step 5).
 
 1. Read [writing-for-agents.md](writing-for-agents.md) for the writing style guide, and "What belongs here" in [the skills README](../README.md) for what the core holds.
 

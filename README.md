@@ -34,11 +34,11 @@ The template is a starting point, and `retro` is how you change it. Tell it what
 ```text
 /retro We use Linear, team ABC.
 /retro Every plot uses SI units and our lab's colours.
-/retro A beam design is checked against deflection ≤ L/300.
+/retro Add a skill that writes our weekly status update.
 /retro
 ```
 
-The first switches your tracker, the next two add standards and checks that `verify` applies from then on, and a bare `/retro` after a session looks at what went wrong and proposes fixes. Your copy grows with the team; this template stays the general core.
+The first switches your tracker, the second adds a standard that `verify` checks from then on, the third adds a new flow as its own skill, and a bare `/retro` after a session looks at what went wrong and proposes fixes. Your copy grows with the team; this template stays the general core.
 
 ### Where tasks live
 

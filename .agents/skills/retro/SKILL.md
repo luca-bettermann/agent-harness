@@ -14,7 +14,7 @@ The person has asked for a **retrospective**. You are suggesting improvements to
 
 When the person names a change directly (another tracker, a new rule), skip to step 5.
 
-1. Read [writing-for-agents.md](writing-for-agents.md) for the writing style guide.
+1. Read [writing-for-agents.md](writing-for-agents.md) for the writing style guide, and "What belongs here" in [the skills README](../README.md) for what the core holds.
 
 2. Read what the session the person names left behind: the conversation, its logs, the issue and the person's own account. If they name none, take the current one.
 
@@ -38,3 +38,8 @@ Each change goes where it acts, once:
 - A change to how one arrow works goes into that arrow's skill in `.agents/skills/`.
 - A change to how tasks are stored (another tracker, other fields) goes into `tasks/README.md`, which every skill reads. Before committing it, walk every operation the skills use and name the command for each: publish with blocking links and criteria, read an issue with its log, start, add a log entry, tick a criterion, set Done, find the Done issues not yet retired, retire. Settle each one the file leaves open with the person.
 - Standards that need judgement go into `AGENTS.md` or a page in `docs/`; `verify` checks against both.
+
+Before committing:
+
+- **Keep the contracts.** Before changing a term several skills share (a log kind, a status, a tracker operation), find every skill that uses it and change them together.
+- **Check the change.** Walk one run of each affected skill against the new text, and settle anything unclear with the person.

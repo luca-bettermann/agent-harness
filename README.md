@@ -1,6 +1,6 @@
 # agent-harness
 
-Give your agents rules, memory, a clear task and eyes. A starting point for teams of people and coding agents: four buckets, six arrows, one skill per arrow.
+Give your agents rules, memory, a clear task and eyes. An agent-agnostic starting point for teams of people and coding agents: four buckets, six arrows, one skill per arrow, all in plain Markdown.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/environment-dark.svg">
@@ -9,10 +9,14 @@ Give your agents rules, memory, a clear task and eyes. A starting point for team
 
 Without structure, more people create **context silos**: what one person knows often stays with that person. More agent use widens the **intent gap**: agents guess what you meant, and drift from it over time. The harness answers both with **a single, shared source of truth** and **an explicit, verifiable intent**. Work is transient, knowledge persists: what lasts is promoted to `docs/`, merged code stays in Git, the rest is removed.
 
+## Any agent
+
+Everything is plain Markdown in open conventions: instructions in [`AGENTS.md`](https://agents.md), skills as `SKILL.md` folders in `.agents/skills/`. No plugin, no vendor config, no lock-in. Team members can use different agents on the same repo, and switching agents changes nothing. The only agent-specific pieces are two pointers for Claude Code, which reads neither convention by itself: the one-line `CLAUDE.md` and the link `.claude/skills`.
+
 ## Start
 
 1. Click **Use this template** and create your team's repository. It can be private.
-2. Open it in your agent. Every agent reads `AGENTS.md` (Claude Code through `CLAUDE.md`) and the skills in `.agents/skills/` (Claude Code through the link `.claude/skills`). Nothing to install.
+2. Open it in any coding agent. Nothing to install.
 3. Write your mission at the top of `AGENTS.md` and open `docs/` in [Obsidian](https://obsidian.md). Then make it yours, below.
 
 <details>

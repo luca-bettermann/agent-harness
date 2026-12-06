@@ -1,5 +1,4 @@
-# Local editor and operating-system state
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+/verify/
+docs/personal/
+**/.obsidian/workspace*.json
+.env

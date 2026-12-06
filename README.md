@@ -1,44 +1,50 @@
 # agent-harness
 
-A harness for coding and research agents (Claude Code, Codex): shared principles, workflow skills and a knowledge schema, installed into one workspace. Built on [Matt Pocock's skills](https://github.com/mattpocock/skills), kept unchanged in `upstream/`; our short additions to them live in [`engineering/addenda/`](engineering/addenda/). An installation maps the skills onto its infrastructure in its own `docs/agents/` and names its people, paths and tools in its `INSTANCE.md`.
+Give your agents rules, memory, a clear task and eyes. A starting point for teams of people and coding agents: four buckets, six arrows, one skill per arrow.
 
-The harness is split into independent axes, each with one owner: knowledge, task management, repository workspace, code structure, doctrine and agent execution. Any tool behind an axis can be replaced without touching the others ([Concept](docs/concept.md)).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/environment-dark.svg">
+  <img alt="Instructions sit above Knowledge, Tasks and Code and instruct each of them; retro loops on Instructions. Knowledge and Tasks connect by plan and promote, Tasks and Code by implement and close; verify loops on Code." src=".github/environment-light.svg">
+</picture>
 
-- [Concept](docs/concept.md): axes and flow
-- [Install details](docs/install.md): what the installer writes and why the launcher
-- [Decisions](docs/adr/): why the harness works the way it does
+Without structure, more people create **context silos**: what one person knows often stays with that person. More agent use widens the **intent gap**: agents guess what you meant, and drift from it over time. The harness answers both with **a single, shared source of truth** and **an explicit, verifiable intent**. Work is transient, knowledge persists: what lasts is promoted to `docs/`, merged code stays in Git, the rest is removed.
 
-## Flow
+## Start
 
-1. Explore in the conversation (`/wayfinder`, `/grilling`, `/research`); nothing goes to the tracker yet.
-2. `/to-spec`, then `/to-tickets`: the project and its issues.
-3. `/implement-spec`: one subagent per unblocked issue, one review of the project branch.
-4. "Update knowledge": the project's last issue, run with the operator.
+1. Click **Use this template** and create your team's repository. It can be private.
+2. Open it in your agent. Every agent reads `AGENTS.md` (Claude Code through `CLAUDE.md`) and the skills in `.agents/skills/` (Claude Code through the link `.claude/skills`). Nothing to install.
+3. Write your mission at the top of `AGENTS.md` and open `docs/` in [Obsidian](https://obsidian.md). Tasks live as files in `tasks/`; for a team, pick a tracker below.
 
-## Hooks
+<details>
+<summary><strong>Windows: Claude Code doesn't list the skills</strong></summary>
 
-Two hooks, wired by [`install.sh`](install.sh) for Claude Code and Codex. `hooks/doctrine.sh` brings AGENTS' skill rule and its "Before you act" questions to every session and subagent start, the skill rule and a `Loaded: ... Not loaded: ...` line to every prompt, and denies every tool but a skill load until a skill is loaded ([ADR 0009](docs/adr/0009-skill-gate.md)). `hooks/command-guard.sh` refuses the commands AGENTS forbids, naming the allowed form ([ADR 0010](docs/adr/0010-command-guard.md)). Each has `sh hooks/<name>.sh --check`. For Codex the installer trusts the workspace in the account's config; the first Codex session then asks once to trust the hooks.
+Git on Windows checks out the link `.claude/skills` as a plain text file unless symbolic links are enabled. Either turn on Developer Mode and clone with `git clone -c core.symlinks=true …`, or replace the file with a junction from the repository root:
 
-## Requirements
-
-An agent CLI ([Claude Code](https://claude.com/claude-code) or [Codex](https://github.com/openai/codex)), `git`, `jq`, a POSIX shell, and a folder of Markdown files; [uv](https://docs.astral.sh/uv/) for `emerge-map`. The installation chooses the rest: issue tracker, Git host with CI, Obsidian for reading knowledge modules, [vcs2l](https://github.com/ros-infrastructure/vcs2l) for many repositories.
-
-## Install
-
-```sh
-./install.sh /path/to/workspace /path/to/INSTANCE.md
+```bat
+del .claude\skills
+mklink /J .claude\skills .agents\skills
 ```
 
-Then start agents below the workspace with `/path/to/workspace/.agent-harness/bin/claude` or `.../bin/codex`. On Linux the launcher runs the agent in its own systemd user scope with a memory cap (`AGENT_MEMORY_MAX`, else INSTANCE's line ``Agent memory cap: `<value>` ``, else 12G; no swap), so a runaway command is killed inside the cap and the agent keeps running (`sh tests/memory-cap.sh` proves it). Rerun the install after updating this checkout or installing another client.
+</details>
 
-## Update upstream
+## Where tasks live
 
-Review Matt's changes, then:
+Every skill reads [`tasks/README.md`](tasks/README.md) to find the tasks, so switching trackers changes that one file. Tell `retro`, for example `/retro We use Linear, team ABC.`
 
-```sh
-git subtree pull --prefix=upstream https://github.com/mattpocock/skills.git main --squash
-```
+| Situation | Tracker | Why |
+| --- | --- | --- |
+| One person | local files in `tasks/` (the default) | Nothing to set up; tasks travel with the code. With several people, status changes stay on branches until they merge. |
+| A team writing code | GitHub Issues with a GitHub Projects board | Lives next to the code, no extra account; a pull request that says `Closes #12` closes the issue. Every issue belongs to a repository. |
+| A team project beyond code (papers, slides, experiments) | [Linear](https://linear.app) | Tasks need no repository; one board for the whole team; agents reach it through Linear's MCP server. |
+
+## How it works
+
+[`AGENTS.md`](AGENTS.md) maps the buckets, the arrows and the principles. A person starts each arrow by typing its skill, and the work can be done by a person or an agent: a skill says how, not who. `implement` and `close` also run `verify` themselves. [`.agents/skills/README.md`](.agents/skills/README.md) shows what each skill is built from.
+
+## Credits
+
+`plan`, `implement` and `retro` are built from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT), and so is the tracker design in `tasks/README.md`. If the harness helps your team, a star helps others find it.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Matt Pocock's skills in `upstream/` keep their own MIT license.
+MIT, see [LICENSE](LICENSE).

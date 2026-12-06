@@ -1,6 +1,6 @@
 # Skills
 
-One skill per arrow of the environment; `AGENTS.md` maps each arrow to its skill. The team owns these copies: `retro` changes them as the team learns. Claude Code reads them through the link `.claude/skills`; other agents read `.agents/skills/` directly, and `AGENTS.md` links each one.
+One skill per arrow of the environment; `AGENTS.md` maps each arrow to its skill. The team owns these copies: `retro` changes them as the team learns. Claude Code reads them through the link `.claude/skills`; other agents read `.agents/skills/` directly.
 
 | Skill | Built from | Our changes |
 | --- | --- | --- |

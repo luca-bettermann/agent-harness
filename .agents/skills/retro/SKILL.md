@@ -36,5 +36,5 @@ Each change goes where it acts, once:
 
 - `AGENTS.md` is loaded into every session: use it sparingly, mostly for pointers and the few rules every arrow needs.
 - A change to how one arrow works goes into that arrow's skill in `.agents/skills/`.
-- A change to how tasks are stored (another tracker, other fields) goes into `tasks/README.md`, which every skill reads.
+- A change to how tasks are stored (another tracker, other fields) goes into `tasks/README.md`, which every skill reads. Before committing it, walk every operation the skills use and name the command for each: publish with blocking links and criteria, read an issue with its log, start, add a log entry, tick a criterion, set Done, find the Done issues not yet retired, retire. Settle each one the file leaves open with the person.
 - Standards that need judgement go into `AGENTS.md` or a page in `docs/`; `verify` checks against both.

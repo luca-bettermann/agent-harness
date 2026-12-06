@@ -10,9 +10,9 @@ disable-model-invocation: true
 
 Implement the issue the person names, and only that issue.
 
-1. **Read the issue** as `tasks/README.md` describes, and state its title and acceptance criteria before starting. If the reference is ambiguous, ask.
+1. **Read the issue** as `tasks/README.md` describes, and state its title and acceptance criteria before starting. If the reference is ambiguous, ask. If an issue it is blocked by is not Done, stop and tell the person.
 2. **Branch.** Pull `main`, then work on the issue's own branch, named as `tasks/README.md` describes. Start the issue.
-3. **Agree the checks** with the person, one per acceptance criterion: a **test** at a seam, or an **outcome check** (a plot, render, screenshot, or a value within limits) that `verify` builds into `verify/<issue>/`. Mark a criterion **judged by a person** when only a person can decide it; note the checks on the issue.
+3. **Agree the checks** with the person, one per acceptance criterion: a **test** at a seam, or an **outcome check** (a plot, render, screenshot, or a value within limits) that `verify` builds into `verify/<issue>/`. When only a person can decide a criterion, add "(judged by a person)" to its line. Add a **Checks** entry to the issue's log listing each criterion's check.
 4. **Build test first**, following [tdd.md](tdd.md): red → green, one slice at a time.
 5. **Verify in every iteration.** Run the `verify` skill after each change that produces output. Fix and repeat until it reports ready to merge.
 6. **Commit and push** to the issue's branch, with commit messages that name the issue, and open a pull request that names it.

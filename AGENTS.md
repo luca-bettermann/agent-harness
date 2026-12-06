@@ -28,6 +28,6 @@ A person starts each arrow by typing its skill; the work can be done by a person
 
 - **A single, shared source of truth.** Every fact has one home that everyone can reach. Pull before you start, push when you finish; link to the page that holds a fact, and write to `docs/` only through `promote`.
 - **An explicit, verifiable intent.** Work starts from an issue with acceptance criteria: one issue, one branch, one fresh session. Done means every criterion has a check you ran and looked at.
-- **Work is transient, knowledge persists.** Everything you create while working (branches, task files, `verify/` output) carries its issue's id and ends with it. What lasts is promoted to `docs/` before its source goes; merged code stays in Git.
+- **Work is transient, knowledge persists.** Everything you create while working (branches, `verify/` output, the issue itself) carries its issue's id and ends with it. What lasts is promoted to `docs/` before its source goes; merged code stays in Git.
 
 Secrets stay in your password manager or environment, never in files, issues or commits.

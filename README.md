@@ -39,7 +39,7 @@ Every skill reads [`tasks/README.md`](tasks/README.md) to find the tasks, so swi
 
 ## How it works
 
-[`AGENTS.md`](AGENTS.md) maps the buckets, the arrows and the principles. A person starts each arrow by typing its skill, and the work can be done by a person or an agent: a skill says how, not who. [`.agents/skills/README.md`](.agents/skills/README.md) shows what each skill is built from.
+[`AGENTS.md`](AGENTS.md) maps the buckets, the arrows and the principles. A person starts each arrow by typing its skill, and the work can be done by a person or an agent: a skill says how, not who. `implement` and `close` also run `verify` themselves. [`.agents/skills/README.md`](.agents/skills/README.md) shows what each skill is built from.
 
 ## Credits
 

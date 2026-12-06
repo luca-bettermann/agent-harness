@@ -22,5 +22,5 @@ Issues live as Markdown files in this folder, which suits one person. For a team
   ```
 
 - **Log**: entries go under `## Log`, each starting with its kind in bold: **Checks**, **Verify**, **Outcome**, or a comment.
-- **Commit and push** every change to a task file with the step that makes it: on the issue's branch while it is open, on `main` once it is merged (Done, retire). A task file in a pull request's diff belongs to the issue.
+- **Commit and push** every change to a task file with the step that makes it: on `main` when published, on the issue's branch from start until merge, on `main` after (Done, retire). A task file in a pull request's diff belongs to the issue.
 - **Start** sets `In Progress`; **close** sets `Done`, which means ready for `promote`; **retire** (by `promote`) deletes the file, and the feature folder once it is empty. Git keeps the record, and a blocker whose file is gone counts as Done.

@@ -13,7 +13,7 @@ Close finishes the work on one issue, so the issue alone tells what was built an
 3. **Tick each criterion** with a link to its proof: the **Verify** entry or a commit. A criterion judged by a person is ticked only with their confirmation.
 4. **Write the outcome** as an **Outcome** entry in the issue's log: what was built, the decisions made and their reasons, and links to the commits. Write it for someone who reads only the issue.
 5. **Merge.** If the work is not yet in `main`, ask the person whether to merge it now; merge on their yes, otherwise stop. Ticking and the outcome come first, because a tracker may set the issue Done on merge.
-6. **Report findings.** List each new finding from the work to the person, who drops it, notes it for `promote`, or starts `plan` with it.
+6. **Report findings.** List each new finding from the work to the person, who drops it, adds it to the **Outcome** entry for `promote`, or starts `plan` with it.
 7. **Clean up**: delete the issue's branch and its folder `verify/<issue>/`.
 8. **Set the issue Done** as `tasks/README.md` describes, if the merge has not already. Done means ready for `promote`.
 

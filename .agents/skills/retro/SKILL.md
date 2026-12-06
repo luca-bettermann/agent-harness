@@ -1,10 +1,10 @@
 ---
 name: retro
-description: Look back at a session and turn what went wrong into changes to AGENTS.md, the skills or the checks.
+description: Look back at a session and turn what went wrong into changes to AGENTS.md, the skills, the checks or the tracker in tasks/README.md; or apply a change the person names, such as another tracker.
 disable-model-invocation: true
 ---
 
-<!-- Built from Matt Pocock's skills 1.3.2 (https://github.com/mattpocock/skills, MIT, see ../LICENSE-mattpocock-skills): skills/engineering/retro, with skills/productivity/writing-for-agents as the reference files writing-for-agents.md and skill-mechanics.md. Changes: targets this repo's AGENTS.md, .agents/skills and tasks/README.md; adds step 5, applying the accepted changes; drops the reviewer-agent and tool-economy parts and skill-mechanics.md. -->
+<!-- Built from Matt Pocock's skills 1.3.2 (https://github.com/mattpocock/skills, MIT, see ../LICENSE-mattpocock-skills): skills/engineering/retro, with skills/productivity/writing-for-agents as the reference file writing-for-agents.md. Changes: targets this repo's AGENTS.md, .agents/skills and tasks/README.md; adds step 5, applying the accepted changes; drops the reviewer-agent and tool-economy parts and skill-mechanics.md. -->
 
 # Retro
 
@@ -16,7 +16,7 @@ When the person names a change directly (another tracker, a new rule), skip to s
 
 1. Read [writing-for-agents.md](writing-for-agents.md) for the writing style guide.
 
-2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
+2. Read what the session the person names left behind: the conversation, its logs, the issue and the person's own account. If they name none, take the current one.
 
 3. Look for candidates for improvement in these categories.
 

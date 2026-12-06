@@ -18,6 +18,6 @@ disable-model-invocation: true
 3. **Write it short**: what is true, why, and a link to the commit or result that shows it (the issue is retired next). Link related pages with `[[wikilinks]]`.
 4. **Index a new page** in `docs/index.md` with one line.
 5. **Retire** every issue you went through, as `tasks/README.md` describes, and delete the personal notes you used.
-6. **Commit and push.**
+6. **Commit and push** to `main`; where `main` is protected, open a pull request.
 
 Done when every fact that lasts sits on exactly one page that `docs/index.md` reaches, and every issue and note you went through is retired.

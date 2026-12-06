@@ -5,7 +5,7 @@ description: Check work against its issue, every acceptance criterion and the re
 
 # Verify
 
-An agent sees what its work does only when it looks. Verify checks work against its issue, the same way at two moments: in every iteration, by whoever does the work; and on the pull request, by whoever merges it, or by an agent they start. Verify reports; merging belongs to `close`.
+An agent sees what its work does only when it looks. Verify checks work against its issue, the same way at two moments: in every iteration, by whoever does the work; and on the pull request, by whoever reviews it, or by an agent they start. Verify reports; merging belongs to `close`.
 
 The input is the issue: inside `implement`, the issue being worked on; on a pull request, the issue it names. If none is named, ask. Everything you generate to look at goes to `verify/<issue>/` (gitignored), for example `verify/beam-03/moment.png`.
 

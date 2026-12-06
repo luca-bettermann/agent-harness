@@ -13,7 +13,7 @@ Without structure, more people create **context silos**: what one person knows o
 
 1. Click **Use this template** and create your team's repository. It can be private.
 2. Open it in your agent. Every agent reads `AGENTS.md` (Claude Code through `CLAUDE.md`) and the skills in `.agents/skills/` (Claude Code through the link `.claude/skills`). Nothing to install.
-3. Write your mission at the top of `AGENTS.md` and open `docs/` in [Obsidian](https://obsidian.md). Tasks live as files in `tasks/`; for a team, pick a tracker below.
+3. Write your mission at the top of `AGENTS.md` and open `docs/` in [Obsidian](https://obsidian.md). Then make it yours, below.
 
 <details>
 <summary><strong>Windows: Claude Code doesn't list the skills</strong></summary>
@@ -27,9 +27,22 @@ mklink /J .claude\skills .agents\skills
 
 </details>
 
-## Where tasks live
+## Make it yours
 
-Every skill reads [`tasks/README.md`](tasks/README.md) to find the tasks, so switching trackers changes that one file. Tell `retro`, for example `/retro We use Linear, team ABC.`
+The template is a starting point, and `retro` is how you change it. Tell it what you need in plain words; it edits `AGENTS.md`, the skills or `tasks/README.md`, shows you each change, and commits only what you accept.
+
+```text
+/retro We use Linear, team ABC.
+/retro Every plot uses SI units and our lab's colours.
+/retro Add a skill that writes our weekly status update.
+/retro
+```
+
+The first switches your tracker, the second adds a standard that `verify` checks from then on, the third adds a new flow as its own skill, and a bare `/retro` after a session looks at what went wrong and proposes fixes. Your copy grows with the team; this template stays the general core.
+
+### Where tasks live
+
+Every skill reads [`tasks/README.md`](tasks/README.md) to find the tasks, so switching trackers changes that one file.
 
 | Situation | Tracker | Why |
 | --- | --- | --- |

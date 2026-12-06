@@ -11,7 +11,7 @@ Without structure, more people create **context silos**: what one person knows o
 
 ## Any agent
 
-Everything is plain Markdown in open conventions: instructions in [`AGENTS.md`](https://agents.md), skills as `SKILL.md` folders in `.agents/skills/`. No plugin, no vendor config, no lock-in. Team members can use different agents on the same repo, and switching agents changes nothing. The only agent-specific pieces are two pointers for Claude Code, which reads neither convention by itself: the one-line `CLAUDE.md` and the link `.claude/skills`.
+Everything is plain Markdown in open conventions: instructions in [`AGENTS.md`](https://agents.md), skills as `SKILL.md` folders in `.agents/skills/`. No plugin, no vendor config, no lock-in. Team members can use different agents on the same repo, and switching agents changes nothing. The only agent-specific pieces are two pointers for Claude Code, which reads neither convention by itself: the one-line `CLAUDE.md` and the link `.claude/skills`. Gemini CLI reads `AGENTS.md` once its `context.fileName` setting names it.
 
 ## Start
 

@@ -13,7 +13,7 @@ Without structure, more people create **context silos**: what one person knows o
 
 1. Click **Use this template** and create your team's repository. It can be private.
 2. Open it in your agent. Every agent reads `AGENTS.md` (Claude Code through `CLAUDE.md`) and the skills in `.agents/skills/` (Claude Code through the link `.claude/skills`). Nothing to install.
-3. Write your mission at the top of `AGENTS.md` and open `docs/` in [Obsidian](https://obsidian.md). Tasks live as files in `tasks/`; for another tracker, tell `retro`.
+3. Write your mission at the top of `AGENTS.md` and open `docs/` in [Obsidian](https://obsidian.md). Tasks live as files in `tasks/`; for a team, pick a tracker below.
 
 <details>
 <summary><strong>Windows: Claude Code doesn't list the skills</strong></summary>
@@ -26,6 +26,16 @@ mklink /J .claude\skills .agents\skills
 ```
 
 </details>
+
+## Where tasks live
+
+Every skill reads [`tasks/README.md`](tasks/README.md) to find the tasks, so switching trackers changes that one file. Tell `retro`, for example `/retro We use Linear, team ABC.`
+
+| Situation | Tracker | Why |
+| --- | --- | --- |
+| One person | local files in `tasks/` (the default) | Nothing to set up; tasks travel with the code. With several people, status changes stay on branches until they merge. |
+| A team writing code | GitHub Issues with a GitHub Projects board | Lives next to the code, no extra account; a pull request that says `Closes #12` closes the issue. Every issue belongs to a repository. |
+| A team project beyond code (papers, slides, experiments) | [Linear](https://linear.app) | Tasks need no repository; one board for the whole team; agents reach it through Linear's MCP server. |
 
 ## How it works
 

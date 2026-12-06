@@ -2,7 +2,7 @@
 
 <!-- After Matt Pocock's issue-tracker design (https://github.com/mattpocock/skills, MIT): one file says where tasks live, and every skill reads it. -->
 
-Issues live as Markdown files in this folder. To use another tracker (Linear, GitHub Issues), tell `retro` and it rewrites this file.
+Issues live as Markdown files in this folder, which suits one person. For a team, tell `retro` which tracker you use and it rewrites this file (see the README).
 
 - **One file per issue**: `tasks/<feature>/<NN>-<slug>.md`, numbered from `01`, blockers first. The issue id `<feature>-<NN>` (e.g. `beam-03`) names its branch (`beam-03-deflection-plot`) and its folder `verify/beam-03/`.
 - **Each file**:
@@ -21,5 +21,5 @@ Issues live as Markdown files in this folder. To use another tracker (Linear, Gi
   ## Log
   ```
 
-- **Log**: comments, the `verify` report and `Promote:` lines go under `## Log`.
-- **Start** sets `Status: in progress`; **close** sets `Status: done`; **retire** deletes the file, and the feature folder once it is empty. Git keeps the record.
+- **Log**: comments, the `verify` report and the outcome go under `## Log`.
+- **Start** sets `Status: in progress`; **close** sets `Status: done`, which means ready for `promote`; **retire** (by `promote`) deletes the file, and the feature folder once it is empty. Git keeps the record.

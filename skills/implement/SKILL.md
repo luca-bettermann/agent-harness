@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implement one ticket on its own branch: agree the checks, build them first, verify in every iteration, open a pull request.
+description: "Implement one ticket on its own branch: agree the checks, build them first, verify in every iteration, open a pull request."
 disable-model-invocation: true
 ---
 

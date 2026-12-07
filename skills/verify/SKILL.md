@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Check work against its ticket, every acceptance criterion and the repo's standards, and report whether it is ready to merge. Use after each change that produces output, before calling work done, and on a pull request before merging.
+description: "Check work against its ticket, every acceptance criterion and the repo's standards, and report whether it is ready to merge. Use after each change that produces output, before calling work done, and on a pull request before merging."
 ---
 
 <!-- Ours. It takes the place of Matt Pocock's `code-review` and "run the test suite": it reviews the diff against the standards and the ticket like `code-review`, and adds outcome checks, because results in domain work are often plots and values rather than code paths. -->

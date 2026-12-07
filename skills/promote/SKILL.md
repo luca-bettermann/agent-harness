@@ -1,6 +1,6 @@
 ---
 name: promote
-description: Go through the closed tickets and personal notes, move what lasts into the knowledge base so each fact has one home, and retire every ticket and note you went through.
+description: "Go through the closed tickets and personal notes, move what lasts into the knowledge base so each fact has one home, and retire every ticket and note you went through."
 disable-model-invocation: true
 ---
 

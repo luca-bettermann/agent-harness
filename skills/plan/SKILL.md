@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Turn an idea into tickets with acceptance criteria. First grill the user until the intent is clear, then cut the work into tracer-bullet tickets with blocking edges and publish them to the configured tracker.
+description: "Turn an idea into tickets with acceptance criteria. First grill the user until the intent is clear, then cut the work into tracer-bullet tickets with blocking edges and publish them to the configured tracker."
 disable-model-invocation: true
 ---
 

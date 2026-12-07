@@ -1,6 +1,6 @@
 ---
 name: principles
-description: The three principles of the agent harness: one shared source of truth, an explicit and verifiable intent, transient work and lasting knowledge. Use when planning, implementing, verifying, closing or promoting work, or when deciding where something belongs.
+description: "The three principles of the agent harness: one shared source of truth, an explicit and verifiable intent, transient work and lasting knowledge. Use when planning, implementing, verifying, closing or promoting work, or when deciding where something belongs."
 ---
 
 # Principles

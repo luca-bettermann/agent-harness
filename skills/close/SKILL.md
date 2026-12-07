@@ -1,6 +1,6 @@
 ---
 name: close
-description: Finish a ticket: verify once more, tick every criterion, write the outcome on the ticket, merge, and close it, ready for promote.
+description: "Finish a ticket: verify once more, tick every criterion, write the outcome on the ticket, merge, and close it, ready for promote."
 disable-model-invocation: true
 ---
 

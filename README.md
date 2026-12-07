@@ -86,7 +86,7 @@ Each file names its source and every change in a comment at the top.
 
 ## Credits
 
-Built from [Matt Pocock's skills](https://github.com/mattpocock/skills), version 1.3.2, under the MIT license in [LICENSE-mattpocock-skills](LICENSE-mattpocock-skills); each skill built from them carries a copy. If the harness helps you, a star helps others find it.
+Built from [Matt Pocock's skills](https://github.com/mattpocock/skills), version 1.3.2, under the MIT license in [LICENSE-mattpocock-skills](LICENSE-mattpocock-skills); each skill built from them carries a copy.
 
 ## License
 

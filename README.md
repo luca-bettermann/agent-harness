@@ -1,66 +1,92 @@
 # agent-harness
 
-Give your agents rules, memory, a clear task and eyes. An agent-agnostic starting point for teams of people and coding agents: four buckets, six arrows, one skill per arrow, all in plain Markdown.
+Give your agents rules, memory, a clear task and eyes. A personal, project-agnostic set of agent skills for work done by people and coding agents together: four buckets, six arrows, one skill per arrow, all in plain Markdown.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/environment-dark.svg">
   <img alt="Instructions sit above Knowledge, Tasks and Code and instruct each of them; retro loops on Instructions. Knowledge and Tasks connect by plan and promote, Tasks and Code by implement and close; verify loops on Code." src=".github/environment-light.svg">
 </picture>
 
-Without structure, more people create **context silos**: what one person knows often stays with that person. More agent use widens the **intent gap**: agents guess what you meant, and drift from it over time. The harness answers both with **a single, shared source of truth** and **an explicit, verifiable intent**. Work is transient, knowledge persists: what lasts is promoted to `docs/`, merged code stays in Git, the rest is removed.
+Without structure, more people create **context silos**: what one person knows often stays with that person. More agent use widens the **intent gap**: agents guess what you meant, and drift from it over time. The harness answers both with three principles.
 
-## Any agent
+## The concept
 
-Everything is plain Markdown in open conventions: instructions in [`AGENTS.md`](https://agents.md), skills as `SKILL.md` folders in `.agents/skills/`. No plugin, no vendor config, no lock-in. Team members can use different agents on the same repo, and switching agents changes nothing. The only agent-specific pieces are two pointers for Claude Code, which reads neither convention by itself: the one-line `CLAUDE.md` and the link `.claude/skills`. Gemini CLI reads `AGENTS.md` once its `context.fileName` setting names it.
+Work lives in four **buckets**:
 
-## Start
+| Bucket | What it holds | Where |
+| --- | --- | --- |
+| Instructions | how work is done | the skills, and your project's `AGENTS.md` or `CLAUDE.md` |
+| Knowledge | what is known | the project's knowledge base, `docs/` by default |
+| Tasks | what is planned | the project's issue tracker |
+| Code | what is built | the project's repository |
 
-1. Click **Use this template** and create your team's repository. It can be private.
-2. Open it in any coding agent. Nothing to install.
-3. Write your mission at the top of `AGENTS.md` and open `docs/` in [Obsidian](https://obsidian.md). Then make it yours, below.
+Six **arrows** move work between them, one skill each. A person starts each arrow by typing its skill; the work can be done by a person or an agent.
 
-<details>
-<summary><strong>Windows: Claude Code doesn't list the skills</strong></summary>
+| Arrow | From → to | Skill |
+| --- | --- | --- |
+| plan | Knowledge → Tasks | `/plan`: grill the intent, then cut it into tickets with acceptance criteria |
+| implement | Tasks → Code | `/implement`: one ticket on its own branch, checks first |
+| verify | Code ⟲ | `/verify`: check the work against every criterion; `implement` and `close` run it too |
+| close | Code → Tasks | `/close`: tick the criteria, write the outcome, merge, close the ticket |
+| promote | Tasks → Knowledge | `/promote`: move what lasts into the knowledge base, retire the tickets |
+| retro | Instructions ⟲ | `/retro`: look back at a session and propose changes to the skills and instructions |
 
-Git on Windows checks out the link `.claude/skills` as a plain text file unless symbolic links are enabled. Either turn on Developer Mode and clone with `git clone -c core.symlinks=true …`, or replace the file with a junction from the repository root:
+Three **principles** decide every case the steps leave open (full text: [`skills/principles`](skills/principles/SKILL.md)):
 
-```bat
-del .claude\skills
-mklink /J .claude\skills .agents\skills
+- **A single, shared source of truth.** Every fact has one home that everyone can reach.
+- **An explicit, verifiable intent.** Work starts from a ticket whose criteria a check can confirm.
+- **Work is transient, knowledge persists.** What lasts is promoted to the knowledge base; the rest is removed with its ticket.
+
+## Install
+
+Once per machine, for every agent you use (Claude Code, Codex, Cursor, Gemini CLI and [many more](https://github.com/vercel-labs/skills)):
+
+```sh
+npx skills add luca-bettermann/agent-harness -g
 ```
 
-</details>
+Then once per project, in your agent: `/setup-agent-harness`. It asks where the project's tickets and knowledge live and writes the answers into the project.
+
+## What is shared and what is yours
+
+The skills are yours: installed on your machine, the same for every project. Everything about a project lives in the project, where the whole team reaches it:
+
+| Piece | Lives in | Shared with the team |
+| --- | --- | --- |
+| The skills | your machine (`-g`) | no; each person installs them |
+| `docs/agents/issue-tracker.md`: where tickets live and how the skills use the tracker | the project repo | yes, committed |
+| `docs/agents/domain.md`: where the knowledge base lives, its index, the personal-notes folder | the project repo | yes, committed |
+| The knowledge base | where `domain.md` says, `docs/` by default | yes |
+| Tickets and their log entries (**Checks**, **Verify**, **Outcome**), the label `promoted` | the tracker | yes |
+| `verify/<ticket>/` (outputs to look at) and the personal-notes folder | your clone | no, gitignored |
+
+The skills find a project's setup by these two fixed paths, so the same skills work in every project.
 
 ## Make it yours
 
-The template is a starting point, and `retro` is how you change it. Tell it what you need in plain words; it edits `AGENTS.md`, the skills or `tasks/README.md`, shows you each change, and commits only what you accept.
+Change the skills as your work needs, as Matt Pocock recommends for his. `/retro` after a session proposes changes to the skills and your instructions, in order of severity; tell your agent to apply the ones you want.
 
-```text
-/retro We use Linear, team ABC.
-/retro Every plot uses SI units and our lab's colours.
-/retro Add a skill that writes our weekly status update.
-/retro
-```
+`npx skills update` replaces a skill you changed with the new version, without asking. Run `npx skills check` first: it lists the skills with local changes. `npx skills add luca-bettermann/agent-harness@<version> -g` installs a fixed release.
 
-The first switches your tracker, the second adds a standard that `verify` checks from then on, the third adds a new flow as its own skill, and a bare `/retro` after a session looks at what went wrong and proposes fixes. Your copy grows with the team; this template stays the general core.
+## The skills
 
-### Where tasks live
-
-Every skill reads [`tasks/README.md`](tasks/README.md) to find the tasks, so switching trackers changes that one file.
-
-| Situation | Tracker | Why |
+| Skill | Built from | Why it differs |
 | --- | --- | --- |
-| One person | local files in `tasks/` (the default) | Nothing to set up; tasks travel with the code. With several people, status changes stay on branches until they merge. |
-| A team writing code | GitHub Issues with a GitHub Projects board | Lives next to the code, no extra account; a pull request that says `Closes #12` closes the issue. Every issue belongs to a repository. |
-| A team project beyond code (papers, slides, experiments) | [Linear](https://linear.app) | Tasks need no repository; one board for the whole team; agents reach it through Linear's MCP server. |
+| [`plan`](skills/plan/SKILL.md) | Matt Pocock's `grilling`, then `to-tickets` | One command per arrow; every ticket gets acceptance criteria that `verify` can check. |
+| [`implement`](skills/implement/SKILL.md) | Matt Pocock's `implement`, with `tdd` | One ticket per branch; a check agreed per criterion, a test or an outcome check, because domain results are often plots and values; `verify` in every iteration. |
+| [`verify`](skills/verify/SKILL.md) | ours, in place of `code-review` | Reviews the diff like `code-review`, and adds outcome checks. |
+| [`close`](skills/close/SKILL.md) | ours | Writes the outcome on the ticket and removes what the work created. |
+| [`promote`](skills/promote/SKILL.md) | ours | Moves results and decisions from finished tickets into the knowledge base. |
+| [`retro`](skills/retro/SKILL.md) | Matt Pocock's `retro` | Unchanged. |
+| [`setup-agent-harness`](skills/setup-agent-harness/SKILL.md) | Matt Pocock's `setup-matt-pocock-skills` | Also records the knowledge base and the gitignored folders, and the tracker operations `close` and `promote` need. |
+| [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | Matt Pocock's `writing-for-agents` | Unchanged; `retro` uses it. |
+| [`principles`](skills/principles/SKILL.md) | ours | The three principles, loaded by the other skills. |
 
-## How it works
-
-[`AGENTS.md`](AGENTS.md) maps the buckets, the arrows and the principles. A person starts each arrow by typing its skill, and the work can be done by a person or an agent: a skill says how, not who. `implement` and `close` also run `verify` themselves. [`.agents/skills/README.md`](.agents/skills/README.md) shows what each skill is built from.
+Each file names its source and every change in a comment at the top.
 
 ## Credits
 
-`plan`, `implement` and `retro` are built from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT), and so is the tracker design in `tasks/README.md`. If the harness helps your team, a star helps others find it.
+Built from [Matt Pocock's skills](https://github.com/mattpocock/skills), version 1.3.2, under the MIT license in [LICENSE-mattpocock-skills](LICENSE-mattpocock-skills); each skill built from them carries a copy.
 
 ## License
 

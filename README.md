@@ -35,7 +35,7 @@ Three **principles** decide every case the steps leave open (full text: [`skills
 
 - **A single, shared source of truth.** Every fact has one home that everyone can reach.
 - **An explicit, verifiable intent.** Work starts from a ticket whose criteria a check can confirm.
-- **Work is transient, knowledge persists.** What lasts is promoted to the knowledge base; the rest is removed with its ticket.
+- **Work is transient, knowledge persists.** What lasts is promoted to the knowledge base; the ticket is retired, and what the work created is removed.
 
 ## Install
 

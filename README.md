@@ -4,7 +4,7 @@ Give your agents rules, memory, a clear task and eyes. A personal, project-agnos
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/environment-dark.svg">
-  <img alt="Instructions sit above Knowledge, Tasks and Code and instruct each of them; retro loops on Instructions. Knowledge and Tasks connect by plan and promote, Tasks and Code by implement and close; verify loops on Code." src=".github/environment-light.svg">
+  <img alt="Instructions sit above Knowledge, Tasks and Code and instruct each of them; retro loops on Instructions. Knowledge and Tasks connect by scope and promote, Tasks and Code by implement and close; verify loops on Code." src=".github/environment-light.svg">
 </picture>
 
 Without structure, more people create **context silos**: what one person knows often stays with that person. More agent use widens the **intent gap**: agents guess what you meant, and drift from it over time. The harness answers both with three principles.
@@ -24,7 +24,7 @@ Six **arrows** move work between them, one skill each. A person starts each arro
 
 | Arrow | From → to | Skill |
 | --- | --- | --- |
-| plan | Knowledge → Tasks | `/plan`: grill the intent, then cut it into tickets with acceptance criteria |
+| scope | Knowledge → Tasks | `/scope`: grill the intent, then cut it into tickets with acceptance criteria |
 | implement | Tasks → Code | `/implement`: one ticket on its own branch, checks first |
 | verify | Code ⟲ | `/verify`: check the work against every criterion; `implement` and `close` run it too |
 | close | Code → Tasks | `/close`: tick the criteria, write the outcome, merge, close the ticket |
@@ -72,7 +72,7 @@ Change the skills as your work needs, as Matt Pocock recommends for his. `/retro
 
 | Skill | Built from | Why it differs |
 | --- | --- | --- |
-| [`plan`](skills/plan/SKILL.md) | Matt Pocock's `grilling`, then `to-tickets` | One command per arrow; every ticket gets acceptance criteria that `verify` can check. |
+| [`scope`](skills/scope/SKILL.md) | Matt Pocock's `grilling`, then `to-tickets` | One command per arrow; every ticket gets acceptance criteria that `verify` can check. |
 | [`implement`](skills/implement/SKILL.md) | Matt Pocock's `implement`, with `tdd` | One ticket per branch; a check agreed per criterion, a test or an outcome check, because domain results are often plots and values; `verify` in every iteration. |
 | [`verify`](skills/verify/SKILL.md) | ours, in place of `code-review` | Reviews the diff like `code-review`, and adds outcome checks. |
 | [`close`](skills/close/SKILL.md) | ours | Writes the outcome on the ticket and removes what the work created. |

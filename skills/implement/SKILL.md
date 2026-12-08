@@ -18,7 +18,7 @@ The issue tracker should have been provided to you in `docs/agents/issue-tracker
 4. **Build the checks first.** Tests go red → green, one slice at a time, following [tdd.md](tdd.md); an outcome check exists before the output it checks.
 5. **Verify in every iteration.** Call the Skill tool with `verify` after each change that produces output. Fix and repeat until it reports ready to merge.
 6. **Verify with fresh eyes.** Start a subagent that runs `verify` with only the ticket's ID and the branch, and posts the **Verify** entry. Fix what it reports and run it again until its verdict is ready to merge.
-7. **Commit and push** to the ticket's branch, with commit messages that name the ticket, and open a pull request that names it.
+7. **Commit and push** to the ticket's branch, with commit messages that name the ticket, and open a pull request that names it. Files the work generates (caches, build output, check outputs outside `verify/`) go into `.gitignore`, not into the commit.
 
 Work outside the ticket's scope stays off this branch: note it for the user.
 

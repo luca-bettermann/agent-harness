@@ -4,7 +4,7 @@ What is built and versioned: code, docs, manuscripts, figures, data. The rules a
 
 ## Change requests
 
-All work on Source happens in a **change request**: isolated work plus the request for a person to accept it. A **version** is one state of that work. A person **accepts** a version, and only one whose verdict is ready to accept.
+All work on Source happens in a **change request**: isolated work plus the request to accept it. A **version** is one state of that work. A version is **accepted** by a person, or by a rule a person set (for example: small changes merge into a larger change request on a ready verdict, and the person accepts the larger one), and only one whose verdict is ready to accept.
 
 How that maps onto your tools is the Source seam's job; it fills four slots, `Operation: open`, `add a version`, `post a verdict` and `accept`. In Git, for example: a branch, a commit, a comment on the pull request, and the merge.
 
@@ -12,7 +12,7 @@ How that maps onto your tools is the Source seam's job; it fills four slots, `Op
 
 - Each acceptance criterion has a check, agreed in `scope` and built first in `implement`.
 - `verify` runs the checks for a version, reads the change against each principle, the documented standards and the seams, and gives one verdict: ready to accept, or changes needed. A new version, or a changed criterion or check, voids it.
-- At hand-over the verdict is posted on the change request. You accept; the ticket closes.
+- At hand-over the verdict is posted on the change request. It is accepted, by you or by your rule; the ticket closes.
 
 ## Requirements are decisions
 

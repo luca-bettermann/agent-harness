@@ -31,5 +31,5 @@ license: MIT
 
 Done when the change request is handed over with a verdict ready to accept
 for its latest version, the Outcome is logged, and every outside finding is
-a ticket. A person accepts the change request; the ticket is then closed
+a ticket. Once the change request is accepted, the ticket is closed
 with its criteria ticked, and `triage` closes any that stayed open.

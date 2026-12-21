@@ -4,7 +4,7 @@ A minimal, agent-agnostic structure for work done by people and coding agents to
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/environment-dark.svg">
-  <img alt="Knowledge, Tasks and Source around the agentic session. distill writes Knowledge, scope writes Tasks, implement writes Source in a change request a person accepts, verify loops on implement. Loops: retro on the session, garden on Knowledge, triage on Tasks, audit on Source." src=".github/environment-light.svg">
+  <img alt="Knowledge, Tasks and Source around the agentic session. distill writes Knowledge, scope writes Tasks, implement writes Source in a change request that is accepted, verify loops on implement. Loops: retro on the session, garden on Knowledge, triage on Tasks, audit on Source." src=".github/environment-light.svg">
 </picture>
 
 ## The buckets
@@ -13,7 +13,7 @@ A minimal, agent-agnostic structure for work done by people and coding agents to
 | --- | --- | --- |
 | Knowledge | what is known: references and pages | [docs/knowledge.md](docs/knowledge.md) |
 | Tasks | what is planned: tickets, transient | [docs/tasks.md](docs/tasks.md) |
-| Source | what is built and versioned, changed through change requests a person accepts | [docs/source.md](docs/source.md) |
+| Source | what is built and versioned, changed through change requests that are accepted, by a person or by a rule they set | [docs/source.md](docs/source.md) |
 
 The rules for all three are in [`skills/harness/principles.md`](skills/harness/principles.md).
 

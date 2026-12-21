@@ -6,7 +6,7 @@ What is planned: **tickets**. A ticket is one outcome, a result a person can acc
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="ticket-life-dark.svg">
-  <img alt="A ticket moves backlog, to scope, ready, in progress, closed, retired. triage, scope and implement move it on; a person accepts the change request, which closes it; distill retires it." src="ticket-life-light.svg">
+  <img alt="A ticket moves backlog, to scope, ready, in progress, closed, retired. triage, scope and implement move it on; accepting the change request closes it; distill retires it." src="ticket-life-light.svg">
 </picture>
 
 | State | Means | Moved on by |
@@ -14,7 +14,7 @@ What is planned: **tickets**. A ticket is one outcome, a result a person can acc
 | backlog | captured, not yet decided | `triage`, when it is wanted |
 | to scope | wanted, not yet cut | `scope` |
 | ready | criteria and checks approved | `implement` |
-| in progress | being built in its change request | a person accepting it |
+| in progress | being built in its change request | its change request being accepted |
 | closed | accepted, or dropped with a reason | `distill` |
 | retired | distilled; keeps whether it was accepted or dropped | — |
 

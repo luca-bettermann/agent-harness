@@ -19,7 +19,8 @@ in their Buckets block.
   Settled (overturn any): <decision>, from <principle or decision>
   ```
 - A person approves what lasts in a bucket (a page, a ticket beyond
-  backlog, an accepted change request), and exactly that is written.
+  backlog, a change request accepted by them or by a rule they set), and
+  exactly that is written.
 - Prefer less: the simplest sound solution to the real, current need, fixed
   at its root; a change removes what it replaces.
 
@@ -55,10 +56,10 @@ created with its blockers, and closed with its outcome or reason.
 
 ## Source
 - Work on Source happens in a change request: isolated work plus the
-  request for a person to accept it. A version is one state of it.
+  request to accept it. A version is one state of it.
 - A check exists before the work it checks; its result travels with the
-  change request, and a person accepts only a version whose verdict is
-  ready to accept.
+  change request. Only a version whose verdict is ready to accept is
+  accepted, by a person or by a rule a person set.
 - Docs that change with the source live in it; knowledge holds what spans
   or outlives a part of Source.
 

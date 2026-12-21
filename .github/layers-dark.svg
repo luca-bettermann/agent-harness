@@ -1,0 +1,14 @@
+<svg viewBox="0 0 900 325" role="img" aria-label="agent-harness defines the bottom layer; the layer above it, your seams and instructions, is yours and not defined here." xmlns="http://www.w3.org/2000/svg" font-family="Hanken Grotesk, system-ui, sans-serif" fill="none">
+<defs><marker id="lh-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e4eaf2"/></marker><marker id="lh-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a272"/></marker></defs>
+<rect x="20" y="20" width="440" height="100" rx="8" stroke="#e4eaf2" stroke-width="1.3" stroke-dasharray="6 5" opacity=".6"/>
+<g fill="#e4eaf2" opacity=".6"><text x="40" y="50" font-size="16" font-weight="600">Your seams and instructions</text><text x="40" y="74" font-size="12.5">any package of seams, or the folder itself</text><text x="40" y="98" font-size="12" opacity=".75">AGENTS.md with the Buckets block; seams</text><text x="440" y="50" font-size="11.5" font-style="italic" text-anchor="end" opacity=".8">not defined here</text></g>
+<rect x="20" y="165" width="440" height="100" rx="8" stroke="#e4eaf2" stroke-width="1.3"/>
+<g fill="#e4eaf2"><text x="40" y="195" font-size="16" font-weight="600">agent-harness</text><text x="40" y="219" font-size="12.5">general, evergreen, agent-agnostic structure</text><text x="40" y="243" font-size="12" opacity=".75">principles, 8 workflows, the refactor loop, load</text><text x="440" y="195" font-size="11.5" font-style="italic" text-anchor="end" opacity=".8">same for everyone</text></g>
+<line x1="240" y1="120" x2="240" y2="162" stroke="#e4eaf2" stroke-width="1.3" marker-end="url(#lh-a)"/><text x="250" y="146" font-size="11.5" font-style="italic" fill="#e4eaf2" opacity=".8">builds on</text>
+<rect x="620" y="67.5" width="260" height="150" rx="10" stroke="#c9a272" stroke-width="1.8"/>
+<g fill="#e4eaf2" text-anchor="middle"><text x="750" y="105.5" font-size="15" font-weight="600">agent session</text><text x="750" y="133.5" font-size="12">the agent reads the steps;</text><text x="750" y="151.5" font-size="12">the hooks add, at each fresh</text><text x="750" y="169.5" font-size="12">context and with each skill:</text><text x="750" y="187.5" font-size="12" opacity=".8">principles · seams · refactor loop</text></g>
+<path d="M460 70 C540 70 560 109.875 617 109.875" stroke="#c9a272" stroke-width="1.5" marker-end="url(#lh-s)"/>
+<text x="478" y="62" font-size="11.5" fill="#e4eaf2">seams, Buckets block</text>
+<path d="M460 215 C540 215 560 175.125 617 175.125" stroke="#c9a272" stroke-width="1.5" marker-end="url(#lh-s)"/>
+<text x="478" y="237" font-size="11.5" fill="#e4eaf2">principles, the steps</text>
+</svg>

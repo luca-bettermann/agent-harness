@@ -34,6 +34,11 @@ The eight are the workflows you call. Beside them, the installer also places a `
 
 ## Seams
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/layers-dark.svg">
+  <img alt="agent-harness defines the bottom layer; the layer above it, your seams and instructions, is yours and not defined here." src=".github/layers-light.svg">
+</picture>
+
 Seams tailor the harness. The core skills decide *what* happens and are the same for everyone; a seam says *how* a step is done in the tools and with the work preferences of a person or a team. For example, a seam could:
 
 - have `implement` work test-first;

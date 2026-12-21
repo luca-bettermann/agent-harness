@@ -16,7 +16,9 @@ license: MIT
    its change request.
 2. Start: set it in progress and open or resume its change request, which
    names the ticket and where no one else writes.
-3. Plan how each check is built, and the parts. Parts built in parallel are
+3. Plan how each check is built, and the parts. For each part, weigh
+   existing code, an established tool and building it, and choose the
+   least total debt; log the reason in the Outcome. Parts built in parallel are
    isolated from each other and joined before the final verify. If a check
    can't be built as agreed, stop, log why and what exists, and set the
    ticket back to the state to scope.

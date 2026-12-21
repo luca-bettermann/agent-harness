@@ -21,8 +21,10 @@ in their Buckets block.
 - A person approves what lasts in a bucket (a page, a ticket beyond
   backlog, a change request accepted by them or by a rule they set), and
   exactly that is written.
-- Prefer less: the simplest sound solution to the real, current need, fixed
-  at its root; a change removes what it replaces.
+- Least debt. Each addition gives agents more to read and people more to
+  understand and maintain. Choose the simplest sound way to meet the
+  requirements. Weigh what exists against what it adds to maintain, fix
+  problems at the root and remove what you replace.
 
 ## Knowledge
 - Knowledge holds references and pages. A reference is linked where it
@@ -31,14 +33,14 @@ in their Buckets block.
 - Pages follow concepts, not dates: one concept per page, reachable from
   one entry point and densely linked, at any scale; a composite page links
   to its parts.
-- A page matures by revision, never by appending: an answer that took
-  work goes back into its page; pruning is part of maturing.
+- A page matures by revision, never by appending: fold in answers that
+  took work, and cut what readers no longer need.
 
 Names: entry point.
 
 ## Tasks
-- A ticket is one outcome: a result a person can accept on its own. Before
-  it is ready, its acceptance criteria, each with its check, prove that
+- Use as few tickets as the outcomes need, one per result a person can
+  accept on its own. Before a ticket is ready, its acceptance criteria, each with its check, prove that
   outcome as a whole; the agent working it divides the parts.
 - Tickets are transient: nothing outside Tasks needs a ticket to be
   understood. Before a ticket is retired, what lasts moves to its home and
@@ -57,6 +59,8 @@ created with its blockers, and closed with its outcome or reason.
 ## Source
 - Work on Source happens in a change request: isolated work plus the
   request to accept it. A version is one state of it.
+- Code handles only the cases the ticket's criteria assign to it, with no
+  guards, fallbacks or rules for cases a person owns.
 - A check exists before the work it checks; its result travels with the
   change request. Only a version whose verdict is ready to accept is
   accepted, by a person or by a rule a person set.

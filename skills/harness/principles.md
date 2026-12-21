@@ -48,8 +48,10 @@ Names: entry point.
 
 Names: what one outcome is here.
 States: backlog, to scope, ready, in progress, closed, retired.
-Operations: create, read, edit, list by state, set state, set order, log
-entry, tick a criterion, close, retire.
+Operations: create, log entry, tick a criterion, close, retire.
+
+A ticket is also read, edited, listed by state, set to a state and ordered;
+a seam says how only where the tool needs it.
 
 Backlog is not yet decided; to scope is wanted but not yet cut; ready has
 its criteria and checks approved; closed is accepted, or dropped with a

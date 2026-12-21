@@ -19,8 +19,7 @@ const SLOTS = {
   Knowledge: ['Name: entry point'],
   Tasks: ['Name: what one outcome is here',
     ...['backlog', 'to scope', 'ready', 'in progress', 'closed', 'retired'].map(s => `State: ${s}`),
-    ...['create', 'read', 'edit', 'list by state', 'set state', 'set order', 'log entry',
-      'tick a criterion', 'close', 'retire'].map(o => `Operation: ${o}`)],
+    ...['create', 'log entry', 'tick a criterion', 'close', 'retire'].map(o => `Operation: ${o}`)],
   Source: ['open', 'add a version', 'post a verdict', 'accept'].map(o => `Operation: ${o}`),
 };
 
@@ -131,7 +130,7 @@ for (const layout of ['flat', 'linked']) {
       assert.equal(r.event, 'SessionStart');
       const root = path.join(proj, agent, 'skills');
       assert.ok(r.text.startsWith(`<harness-principles path="${root}/harness/principles.md">\n# Principles`));
-      assert.match(r.text, /Operations: create, read, edit/);
+      assert.match(r.text, /Operations: create, log entry, tick a criterion/);
       assert.deepEqual(seamNames(r.text), ['wiki', 'tracker', 'git-flow']);
       assert.ok(r.text.includes(`<seam name="tracker" bucket="Tasks" path="${root}/tracker/SKILL.md">\n# tracker`));
       assert.ok(!r.text.includes('description:'), 'seam body without frontmatter');

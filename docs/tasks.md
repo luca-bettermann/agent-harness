@@ -36,4 +36,4 @@ A mapped ticket later goes through `scope` at full depth on its own, in blocker 
 
 ## Your tracker
 
-The harness names only the states and the operations, [listed in the principles](../skills/harness/principles.md). The Tasks seam your Buckets block picks says how each is done in your tracker, and what one outcome means for you. `load` warns about any it leaves out.
+The harness names only the states and the operations whose way differs by tracker, [listed in the principles](../skills/harness/principles.md). The Tasks seam your Buckets block picks says how each is done in your tracker, and what one outcome means for you. `load` warns about any it leaves out.

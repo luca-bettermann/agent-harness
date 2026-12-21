@@ -24,7 +24,9 @@ license: MIT
    shared understanding.
 3. Cut: one ticket per outcome, with its blockers. For full depth, each
    ticket also gets its acceptance criteria and the check for each (a
-   criterion no check could confirm is rewritten). Keep to the terms and
+   criterion no check could confirm is rewritten), and each edge case is
+   decided with the person: a criterion with its check, or named in the
+   ticket as theirs. Keep to the terms and
    decisions recorded in Knowledge and Source. The plan is `implement`'s.
 4. Show the tickets (title, outcome, blockers, and for full depth criteria
    with checks); the person approves, in rounds.

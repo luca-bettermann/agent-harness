@@ -26,7 +26,8 @@ license: MIT
    repeat until the verdict is ready to accept.
 6. Hand over: have `verify` post that verdict on the change request, and
    log the Outcome (what was built, the decisions and their reasons),
-   linking the verdict and listing first what the person must judge. Each
+   linking the verdict and listing first what the person must judge and
+   each edge case found that no criterion covers, left unhandled. Each
    finding outside the ticket becomes a ticket in backlog.
 
 Done when the change request is handed over with a verdict ready to accept

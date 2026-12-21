@@ -5,8 +5,8 @@ instructions of the folder the harness is set up in say where each lives,
 in their Buckets block.
 
 ## Core
-- One home per fact; everything else links to it. A choice that would look
-  arbitrary carries its reason there.
+- One home per fact and per concept; everything else links to it or uses
+  it. A choice that would look arbitrary carries its reason there.
 - Understand before acting: state your assumptions, raise other readings,
   ask when something is unclear. A claim is checked or marked as a guess.
   Ask in rounds: every open question that depends on no other open one,

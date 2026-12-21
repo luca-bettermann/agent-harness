@@ -1,0 +1,11 @@
+{
+  "session_id": "session-0001",
+  "transcript_path": "/home/user/sessions/transcript.jsonl",
+  "cwd": "/project",
+  "hook_event_name": "SessionStart",
+  "source": "resume",
+  "seconds_since_last_response": 7,
+  "context_tokens": 26843,
+  "prompt_cache_likely_expired": false,
+  "estimated_cache_write_usd": 0.0054
+}

@@ -1,0 +1,28 @@
+{
+  "session_id": "session-0001",
+  "transcript_path": "/home/user/sessions/transcript.jsonl",
+  "cwd": "/project",
+  "prompt_id": "prompt-0001",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "model": "claude-haiku-5-5",
+  "context_window": {
+    "context_window_size": 1000000
+  },
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Read",
+  "tool_input": {
+    "file_path": "/project/.claude/skills/implement/SKILL.md"
+  },
+  "tool_response": {
+    "type": "text",
+    "file": {
+      "filePath": "/project/.claude/skills/implement/SKILL.md",
+      "content": "(trimmed)"
+    }
+  },
+  "tool_use_id": "tool_use-0001",
+  "duration_ms": 19
+}

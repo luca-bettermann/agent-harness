@@ -36,14 +36,14 @@ The eight are the workflows you call. Beside them, the installer also places a `
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/layers-dark.svg">
-  <img alt="The folder you work in can pin a base package, which builds on agent-harness. The agent reads the bucket locations and the workflow steps; the hooks add the principles, the selected seams and the shared refactor loop." src=".github/layers-light.svg">
+  <img alt="Your lab, workgroup or project (agent-<place>, set up in the folder you work in) builds on an agentic ecosystem (agent-system), which builds on agent-harness. The agent reads the bucket locations and the workflow steps; the hooks add the principles, the selected seams and the shared refactor loop." src=".github/layers-light.svg">
 </picture>
 
 Where a line belongs depends on what makes it change:
 
-- **Nothing** (the same for everyone): this harness.
-- **The person**: a base package of seams and extras, such as `agent-base`.
-- **The place you work** (your home folder or a workspace): its `AGENTS.md`, with the Buckets block (where each bucket lives and which seams it uses), people, hosts and conventions.
+- **Nothing** (the same for everyone): this harness, the general principles and workflows.
+- **The ecosystem**: a defined agentic ecosystem, the tools that carry the buckets and how work is done in them, as seams and extras; for example `agent-system`.
+- **The place**: a lab, workgroup or project, as `agent-<place>`: its `AGENTS.md` (the Buckets block, people, hosts) and its own seams, set up in the folder you work in.
 
 ## Seams
 
@@ -87,7 +87,7 @@ Pick one folder for the harness: your home folder, so every session gets it wher
    npx skills@1.11.0 add luca-bettermann/agent-harness -p -s '*'
    ```
 
-   Add your base package of seams, if you have one, the same way.
+   Add your ecosystem and your place's package, if you have them, the same way.
 2. Once, for each agent you use: start a session in that folder and ask it to read `.agents/skills/harness/setup.md`. With you, it:
    - registers `load` in that folder's hook settings;
    - writes the folder's `AGENTS.md`, with the Buckets block: where Knowledge, Tasks and Source live, and which seams each uses;

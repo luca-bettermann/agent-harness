@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // load: prints the harness principles and the seams of skills into an agent's context.
-// Usage: load session [--instructions <file>] [--tested] | load skill [--tested]
+// Usage: load session [--instructions <file>] [--only principles|seams] [--tested] | load skill [--tested]
+// `--only` prints one half: Claude Code shows the model only the start of a hook output above LIMIT characters.
 // Hook JSON on stdin; prints one hookSpecificOutput JSON object, or nothing.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -14,7 +15,8 @@ const SETUP = path.join(HARNESS, 'setup.md');
 const NOT_HARNESS_FILES = ['SKILL.md', 'setup.md', 'principles.md'];
 const BUCKETS = ['Knowledge', 'Tasks', 'Source'];
 const SLOT_KINDS = { Names: 'Name', States: 'State', Operations: 'Operation' };
-const USAGE = 'usage: load session [--instructions <file>] [--tested] | load skill [--tested]';
+const LIMIT = 10_000;
+const USAGE = 'usage: load session [--instructions <file>] [--only principles|seams] [--tested] | load skill [--tested]';
 
 // Frontmatter: top-level `key: value`, block scalars (`>-`), and a `metadata:` map of
 // indented `key: string` lines. Anything else under metadata is reported, not skipped.
@@ -181,14 +183,15 @@ function session(hook, opts) {
 
   const event = EVENT;
   const out = [];
-  if (warnings.length && event !== 'SubagentStart')
+  const wants = half => !opts.only || opts.only === half;
+  if (warnings.length && event !== 'SubagentStart' && wants('principles'))
     out.push(tag('harness-warnings', {}, [...warnings.map(w => `- ${w}`), `See ${SETUP}.`].join('\n')));
-  out.push(tag('harness-principles', { path: principlesFile }, principles));
+  if (wants('principles')) out.push(tag('harness-principles', { path: principlesFile }, principles));
   const printed = new Set();
-  for (const bucket of BUCKETS)
+  for (const bucket of wants('seams') ? BUCKETS : [])
     for (const s of (buckets?.[bucket]?.seams ?? []).map(n => byName.get(n)).filter(s => s && !printed.has(s) && printed.add(s)))
       out.push(tag('seam', { name: s.name, bucket, path: s.file }, s.body));
-  if (hook.source === 'compact')
+  if (hook.source === 'compact' && wants('principles'))
     out.push('If you were running a skill and its steps are no longer in your context, read its SKILL.md again.');
   if (!opts.tested) out.push(codeWord(event, hook.source ?? hook.agent_type ?? ''));
   return out.join('\n\n');
@@ -254,10 +257,11 @@ function readHook() {
 }
 
 function options(cmd, args) {
-  const opts = { tested: false, instructions: null };
+  const opts = { tested: false, instructions: null, only: null };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--tested') opts.tested = true;
     else if (args[i] === '--instructions' && cmd === 'session' && args[i + 1]) opts.instructions = args[++i];
+    else if (args[i] === '--only' && cmd === 'session' && ['principles', 'seams'].includes(args[i + 1])) opts.only = args[++i];
     else return null;
   }
   return opts;
@@ -272,7 +276,9 @@ if (!opts) {
 const HOOK = readHook();
 const EVENT = HOOK.hook_event_name ?? 'SessionStart';
 try {
-  const text = cmd === 'session' ? session(HOOK, opts) : skill(HOOK, opts);
+  let text = cmd === 'session' ? session(HOOK, opts) : skill(HOOK, opts);
+  if (text.length > LIMIT)
+    text = `${tag('harness-warnings', {}, `- ${text.length} characters, over ${LIMIT}: Claude Code cuts off the rest. Shorten the seams, or split session with --only.`)}\n\n${text}`;
   if (text)
     process.stdout.write(`${JSON.stringify({ hookSpecificOutput: { hookEventName: EVENT, additionalContext: text } })}\n`);
 } catch (e) {

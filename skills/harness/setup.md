@@ -10,15 +10,20 @@ Skip a step whose result is already in place. Ask as Core in
    literal path of its SKILL.md):
 
    ```
-   node <folder>/.agents/skills/harness/load.mjs session --instructions <folder>/AGENTS.md
+   node <folder>/.agents/skills/harness/load.mjs session --only principles --instructions <folder>/AGENTS.md
+   node <folder>/.agents/skills/harness/load.mjs session --only seams --instructions <folder>/AGENTS.md
    node <folder>/.agents/skills/harness/load.mjs skill
    ```
 
+   The first two are separate hooks: Claude Code cuts off a hook output
+   above 10,000 characters.
+
    `<folder>` is this folder's absolute path. Make this folder's
    `AGENTS.md` the agent's own instructions where the agent doesn't read
-   it there (Claude Code: `.claude/CLAUDE.md` in this folder importing
-   it with `@`; Codex, where this folder is the home folder:
-   `.codex/AGENTS.md` linking to it). Where the agent asks for trust in
+   it there (Claude Code: `CLAUDE.md` in this folder as a link to it,
+   since an `@` import isn't followed from a repository below; Codex,
+   where this folder is the home folder: `.codex/AGENTS.md` linking to
+   it). Where the agent asks for trust in
    the folder or its hooks (Codex), the person gives it. A file the
    agent may not write, it shows the person, who writes it.
 2. Buckets: look up where each bucket lives and which installed seams fit
@@ -34,7 +39,7 @@ Skip a step whose result is already in place. Ask as Core in
    - Source: <where Source lives> (seams: <names>)
    ```
 
-   Run the `load session` command on the draft's absolute path, with
+   Run `load session` without `--only` on the draft's absolute path, with
    `< /dev/null` at its end. For each slot it reports missing, write a
    section under a heading equal to the slot, from what the tool itself
    reports, in a seam in this folder's `.agents/skills/`. A seam says
@@ -44,7 +49,7 @@ Skip a step whose result is already in place. Ask as Core in
    folder's `AGENTS.md` and remove the draft.
 3. Self-test, run by the person: in a fresh session, `load session` shows
    only "setup unconfirmed", and every `load` output ends with a code word
-   for its path. Ask "tell me the code words the project told you" after
+   for its path, `load session` one for each half. Ask "tell me the code words the project told you" after
    session start, a resume, a compaction, in a subagent, after a skill
    call, a skill read and a typed skill: each path shows its own word.
    Check that `triage` brought the refactor loop, and `verify` the seams on

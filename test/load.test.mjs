@@ -468,3 +468,17 @@ test('two skills in one prompt bring a common seam or harness file once; separat
   assert.deepEqual(seamNames(typed('$implement')), ['tdd']);
   assert.deepEqual(seamNames(typed('$verify')), ['tdd', 'fresh-eyes']);
 });
+
+test('session --only: the two halves hold the whole, warnings with the principles', () => {
+  const proj = project();
+  const hook = payload('claude-session-startup', proj);
+  const half = name => session(proj, ['--tested', '--only', name], hook).text;
+  assert.equal(`${half('principles')}\n\n${half('seams')}`, session(proj, ['--tested'], hook).text);
+  assert.ok(half('principles').includes('<harness-principles') && !half('principles').includes('<seam'));
+  assert.ok(half('seams').startsWith('<seam'));
+});
+
+test('an output Claude Code would cut off says so first', () => {
+  const proj = project({ own: { wiki: { body: fills(SLOTS.Knowledge, 'x'.repeat(10_000)) } } });
+  assert.match(session(proj, ['--tested'], payload('claude-session-startup', proj)).text, /^<harness-warnings>\n- \d+ characters, over 10000/);
+});

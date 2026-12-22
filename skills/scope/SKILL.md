@@ -34,8 +34,8 @@ license: MIT
    with checks); the person approves, in rounds.
 5. Publish in blocker order: edit the ticket
    you started from into one of them, create the rest, and update the
-   blockers of tickets that depended on it. Set mapped tickets to scope,
-   and fully cut tickets ready.
+   blockers of tickets that depended on it. Set mapped tickets to the
+   state to scope, and fully cut ones to ready.
 
 Done when every decision is the person's answer or a listed settled one;
 for map and full depth, also when every approved ticket is in its state

@@ -7,6 +7,8 @@ A minimal, agent-agnostic structure for work done by people and coding agents to
   <img alt="Knowledge, Tasks and Source around the agentic session. distill writes Knowledge, scope writes Tasks, implement writes Source in a change request that is accepted, verify loops on implement. Loops: retro on the session, garden on Knowledge, triage on Tasks, audit on Source." src=".github/environment-light.svg">
 </picture>
 
+**Owns** the principles, the eight workflows and how they load. **Links to** nothing it needs: tools and taste come from your seams.
+
 ## The buckets
 
 | Bucket | Holds | More |
@@ -53,7 +55,7 @@ A seam is an ordinary skill. It never adds or skips a step. Seams come from any 
   metadata:
     extends: implement
   ```
-- A **bucket seam** is picked by the folder's Buckets block: `- Tasks: team DEV (seams: linear)`. It fills the slots the principles list for its bucket, such as `## Operation: close`.
+- A **bucket seam** is picked by the folder's Buckets block: `- Tasks: team ENG (seams: linear)`. It fills the slots the principles list for its bucket, such as `## Operation: close`.
 - No skill takes a core skill's name.
 
 ## How it loads
@@ -99,6 +101,8 @@ npm test
 ```
 
 runs the `load` tests in `test/` against recorded Claude Code and Codex hook payloads.
+
+Why it is built this way, and what was dropped: [docs/decisions.md](docs/decisions.md).
 
 ## Concepts and sources
 

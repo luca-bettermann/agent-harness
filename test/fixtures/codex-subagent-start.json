@@ -1,0 +1,11 @@
+{
+  "session_id": "session-0001",
+  "turn_id": "turn-0001",
+  "transcript_path": "/home/user/sessions/transcript.jsonl",
+  "cwd": "/project",
+  "hook_event_name": "SubagentStart",
+  "model": "gpt-6.2-sol",
+  "permission_mode": "default",
+  "agent_id": "agent-0001",
+  "agent_type": "default"
+}

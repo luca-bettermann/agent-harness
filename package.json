@@ -1,0 +1,7 @@
+{
+  "name": "agent-harness",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

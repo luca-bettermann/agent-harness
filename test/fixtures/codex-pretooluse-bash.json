@@ -1,0 +1,14 @@
+{
+  "session_id": "session-0001",
+  "turn_id": "turn-0001",
+  "transcript_path": "/home/user/sessions/transcript.jsonl",
+  "cwd": "/project",
+  "hook_event_name": "PreToolUse",
+  "model": "gpt-6.2-sol",
+  "permission_mode": "default",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "cat .agents/skills/demo/SKILL.md"
+  },
+  "tool_use_id": "tool_use-0001"
+}

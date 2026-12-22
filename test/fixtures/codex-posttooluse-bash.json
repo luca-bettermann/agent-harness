@@ -1,0 +1,15 @@
+{
+  "session_id": "session-0001",
+  "turn_id": "turn-0001",
+  "transcript_path": "/home/user/sessions/transcript.jsonl",
+  "cwd": "/project",
+  "hook_event_name": "PostToolUse",
+  "model": "gpt-6.2-sol",
+  "permission_mode": "default",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "cat .agents/skills/demo/SKILL.md"
+  },
+  "tool_response": "---\nname: demo\ndescription: Demo skill. Use when asked to run demo.\n---\nSay DEMO-BODY-LOADED.\n",
+  "tool_use_id": "tool_use-0001"
+}

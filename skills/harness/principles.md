@@ -18,6 +18,9 @@ in their Buckets block.
 
   Settled (overturn any): <decision>, from <principle or decision>
   ```
+- A rule binds what an agent does on its own; the person may overrule it
+  for an action they ask for. Name the rule it breaks, and act once they
+  confirm.
 - A person approves what lasts in a bucket (a page, a ticket beyond
   backlog, a change request accepted by them or by a rule they set), and
   exactly that is written.

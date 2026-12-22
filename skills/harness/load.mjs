@@ -65,7 +65,7 @@ function installed() {
     const file = path.join(ROOT, dir, 'SKILL.md');
     if (!isDir(path.join(ROOT, dir)) || !isFile(file)) continue;
     const { meta, metadata, body, unreadable } = parse(file);
-    skills.push({ dir, name: meta.name || dir, file, body, unreadable,
+    skills.push({ name: meta.name || dir, file, body, unreadable,
       extends: words(metadata.extends), uses: words(metadata.uses) });
   }
   const harnessFiles = fs.readdirSync(HARNESS)
@@ -111,7 +111,7 @@ function headingsOf(body) {
 function slots(principles) {
   const result = {};
   let bucket = null, pending = null;
-  for (const line of principles.split('\n')) {
+  for (const line of linesWithoutFences(principles)) {
     const h = line.match(/^##\s+(.*?)\s*$/);
     if (h) { bucket = BUCKETS.includes(h[1]) ? h[1] : null; pending = null; continue; }
     if (!bucket) continue;
@@ -135,8 +135,8 @@ function bucketsBlock(text) {
   const entries = {};
   for (const line of lines.slice(start + 1)) {
     if (/^#{1,6}\s/.test(line)) break;
-    const m = line.match(/^\s*-\s*(Knowledge|Tasks|Source):\s*(.*?)\s*(?:\(seams:\s*([^)]*)\))?\s*$/);
-    if (m) entries[m[1]] = { text: m[2], seams: (m[3] ?? '').split(',').map(s => s.trim()).filter(Boolean) };
+    const m = line.match(/^\s*-\s*(Knowledge|Tasks|Source):.*?(?:\(seams:\s*([^)]*)\))?\s*$/);
+    if (m) entries[m[1]] = { seams: (m[2] ?? '').split(',').map(s => s.trim()).filter(Boolean) };
   }
   return entries;
 }
@@ -224,18 +224,19 @@ function calledSkills(hook, skills) {
 function skill(hook, opts) {
   const { skills, harnessFiles } = installed();
   const event = EVENT;
-  // One skill can reach a seam twice, as when it uses a target and a seam extends both: print it once.
-  const seams = (target, printed) => seamsOf(skills, target).filter(s => !printed.has(s) && printed.add(s))
+  const printed = new Set(); // one call can reach a seam or harness file through several targets and skills
+  const first = x => !printed.has(x) && printed.add(x);
+  const seams = target => seamsOf(skills, target).filter(first)
     .map(s => tag('seam', { name: s.name, extends: target, path: s.file }, s.body));
   const out = [];
   for (const s of calledSkills(hook, skills)) {
-    const parts = [], printed = new Set();
+    const parts = [];
     for (const target of s.uses) {
-      const file = harnessFiles.find(h => h.name === target);
+      const file = harnessFiles.find(h => h.name === target && first(h));
       if (file) parts.push(tag('harness-file', { name: target }, parse(file.file).body));
-      parts.push(...seams(target, printed));
+      parts.push(...seams(target));
     }
-    parts.push(...seams(s.name, printed));
+    parts.push(...seams(s.name));
     if (parts.length) out.push(tag('skill', { name: s.name }, parts.join('\n\n')));
     if (!opts.tested) out.push(codeWord(event, s.name));
   }

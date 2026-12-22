@@ -64,7 +64,7 @@ const copyHarness = dest => fs.cpSync(HARNESS, dest, { recursive: true });
 let count = 0;
 function project({ layout = 'linked', pkg = {}, base = {}, own = {}, instructions = BUCKETS } = {}) {
   const proj = path.join(TMP, `p${count++}`);
-  const sets = { 'agent-harness': { ...PACKAGE, ...pkg }, 'agent-base': { ...BASE, ...base } };
+  const sets = { 'agent-harness': { ...PACKAGE, ...pkg }, 'base-package': { ...BASE, ...base } };
   const ownSkills = { ...PROJECT, ...own };
   for (const agent of ['.agents', '.claude']) fs.mkdirSync(path.join(proj, agent, 'skills'), { recursive: true });
   if (layout === 'flat') {
@@ -451,4 +451,20 @@ test('a shell command counts by the literal paths in it: an echoed one does, a b
     payload('codex-pretooluse-bash', proj, { tool_input: { command } }), { agent: '.agents' }).text);
   assert.deepEqual(names('echo .agents/skills/implement/SKILL.md'), ['tdd']);
   assert.deepEqual(names('cat .agents/skills/{implement,demo}/SKILL.md'), []);
+});
+
+test('a fenced example in principles.md declares no slot', () => {
+  const proj = project({ layout: 'flat' });
+  const file = path.join(proj, '.claude/skills/harness/principles.md');
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('## Source\n', '## Source\n\n```\nOperations: imaginary.\n```\n'));
+  assert.deepEqual(warns(proj), []);
+});
+
+test('two skills in one prompt bring a common seam or harness file once; separate calls bring it each time', () => {
+  const proj = project();
+  const typed = prompt => run(proj, ['skill', '--tested'], payload('codex-userpromptsubmit', proj, { prompt }), { agent: '.agents' }).text;
+  assert.deepEqual(seamNames(typed('$implement $verify')), ['tdd', 'fresh-eyes']);
+  assert.equal(typed('$garden $triage').match(/<harness-file name="refactor">/g).length, 1);
+  assert.deepEqual(seamNames(typed('$implement')), ['tdd']);
+  assert.deepEqual(seamNames(typed('$verify')), ['tdd', 'fresh-eyes']);
 });

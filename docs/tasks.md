@@ -15,10 +15,22 @@ What is planned: **tickets**. A ticket is one outcome, a result a person can acc
 | to scope | wanted, not yet cut | `scope` |
 | ready | criteria and checks approved | `implement` |
 | in progress | being built in its change request | its change request being accepted |
-| closed | accepted, or dropped with a reason | `distill` |
+| closed | accepted, or dropped with a reason; what its work created is removed | `distill` |
 | retired | distilled; keeps whether it was accepted or dropped | — |
 
 Any skill can **create** a ticket in backlog with a one-line outcome, so nothing found along the way is lost.
+
+## Who closes a ticket
+
+Closing is one act: the outcome or reason is logged, the state is set, and what the work created is removed. Only what may still last stays, until `distill` has given it a home.
+
+| What happened | Who closes, and when |
+| --- | --- |
+| an agent accepts under your rule | that agent, in `implement`, right after |
+| you accept while an agent is running | that agent |
+| you accept, or close a ticket yourself, with no agent running | the next `implement` on it or on a ticket it blocks, or the next `triage` |
+| the ticket is dropped or a duplicate | the agent you tell, or `triage` |
+| the tracker retires a ticket on its own | the next `triage` removes what is left |
 
 ## Planning at three depths
 
@@ -32,7 +44,7 @@ A mapped ticket later goes through `scope` at full depth on its own, in blocker 
 
 ## Keeping the set tidy
 
-`triage` groups the open tickets (by topic, by state, or as you say), recuts them so each holds one outcome, closes what is accepted, duplicated or no longer wanted, and orders the ready ones.
+`triage` groups the open tickets (by topic, by state, or as you say), recuts them so each holds one outcome, closes what is accepted, duplicated or no longer wanted, removes what closed tickets left behind, and orders the ready ones.
 
 ## Your tracker
 

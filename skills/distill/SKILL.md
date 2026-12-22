@@ -22,8 +22,7 @@ license: MIT
    the person approves, in rounds.
 4. Write the plan; link no ticket.
 5. For every closed ticket whose items are all decided and, where
-   approved, in their home: remove what its work left behind, then retire
-   it.
+   approved, in their home: remove what was kept for them, then retire it.
 
 Done when every input is accounted for (each approved item in its one
 home, each declined item named), every new page is reachable from the

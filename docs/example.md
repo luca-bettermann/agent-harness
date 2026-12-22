@@ -42,10 +42,11 @@ About a day of work that a person can accept on its own.
 The custom state "To scope".
 
 ## State: retired
-Archived. Auto-archive is off, so only distill archives.
+Archived, by `distill`.
 
 ## Operation: close
-Post the outcome as a comment, then set Done (accepted) or Canceled (dropped).
+Post the outcome as a comment, set Done (accepted) or Canceled (dropped),
+then remove the branch, the worktree and anything else named after the issue.
 ```
 
 ## A workflow seam: `tdd`

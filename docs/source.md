@@ -11,8 +11,8 @@ How that maps onto your tools is the Source seam's job; it fills four slots, `Op
 ## Checks and verdicts
 
 - Each acceptance criterion has a check, agreed in `scope` and built first in `implement`.
-- `verify` runs the checks for a version, reads the change against each principle, the documented standards and the seams, and gives one verdict: ready to accept, or changes needed. A new version, or a changed criterion or check, voids it.
-- At hand-over the verdict is posted on the change request. It is accepted, by you or by your rule; the ticket closes.
+- `verify` runs the checks for a version, reads the change against each principle, the documented standards and the seams, and gives one verdict: ready to accept, waiting for a person's result, or changes needed. It names the version, the base it was tested on and the version of the criteria; a new version, or a changed criterion or check, voids it.
+- At hand-over the verdict is posted on the change request. Once it is ready it is accepted, by you or by your rule, and [the ticket closes](tasks.md#who-closes-a-ticket).
 
 ## Requirements are decisions
 

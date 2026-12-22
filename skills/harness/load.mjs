@@ -79,8 +79,20 @@ const tag = (name, attrs, body) =>
 const seamsOf = (skills, target) => skills.filter(s => s.extends.includes(target));
 const codeWord = (event, what) => `code word: ${event}:${what}:${crypto.randomBytes(3).toString('hex')}`;
 
+// Lines with every fenced block, fences included, replaced by a placeholder: an example is content, never a heading.
+function linesWithoutFences(text) {
+  let fence = null;
+  return text.replace(/\r\n/g, '\n').split('\n').map(line => {
+    const mark = line.match(/^\s*(`{3,}|~{3,})/)?.[1];
+    if (!fence && !mark) return line;
+    if (!fence) fence = mark;
+    else if (mark?.startsWith(fence) && line.trim() === mark) fence = null;
+    return '(fenced)';
+  });
+}
+
 function headingsOf(body) {
-  const lines = body.split('\n');
+  const lines = linesWithoutFences(body);
   return lines.flatMap((line, i) => {
     const h = line.match(/^(#{1,6})\s+(.*?)\s*$/);
     if (!h) return [];
@@ -117,7 +129,7 @@ function slots(principles) {
 }
 
 function bucketsBlock(text) {
-  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const lines = linesWithoutFences(text);
   const start = lines.findIndex(l => /^##\s+Buckets\s*$/.test(l));
   if (start < 0) return null;
   const entries = {};
@@ -172,8 +184,9 @@ function session(hook, opts) {
   if (warnings.length && event !== 'SubagentStart')
     out.push(tag('harness-warnings', {}, [...warnings.map(w => `- ${w}`), `See ${SETUP}.`].join('\n')));
   out.push(tag('harness-principles', { path: principlesFile }, principles));
+  const printed = new Set();
   for (const bucket of BUCKETS)
-    for (const s of (buckets?.[bucket]?.seams ?? []).map(n => byName.get(n)).filter(Boolean))
+    for (const s of (buckets?.[bucket]?.seams ?? []).map(n => byName.get(n)).filter(s => s && !printed.has(s) && printed.add(s)))
       out.push(tag('seam', { name: s.name, bucket, path: s.file }, s.body));
   if (hook.source === 'compact')
     out.push('If you were running a skill and its steps are no longer in your context, read its SKILL.md again.');
@@ -194,7 +207,8 @@ function calledSkills(hook, skills) {
   if (hook.hook_event_name === 'UserPromptSubmit' && typeof hook.prompt === 'string')
     for (const m of hook.prompt.matchAll(/(?<![\w$-])\$([\w-]+)(?![\w-])/g)) add(m[1]);
   // A SKILL.md path in any string of the tool input, absolute or relative to the hook's cwd,
-  // that is an installed skill's file, also through another agent's linked skills folder.
+  // that is an installed skill's file, also through another agent's linked skills folder. A shell command
+  // counts by the literal paths in it: an echoed path counts, one the shell expands (braces, globs, variables) doesn't.
   const cwd = hook.cwd ?? process.cwd();
   const strings = v => typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : [];
   for (const str of strings(input).filter(s => s.includes('SKILL.md')))
@@ -210,17 +224,18 @@ function calledSkills(hook, skills) {
 function skill(hook, opts) {
   const { skills, harnessFiles } = installed();
   const event = EVENT;
-  const seams = target => seamsOf(skills, target)
+  // One skill can reach a seam twice, as when it uses a target and a seam extends both: print it once.
+  const seams = (target, printed) => seamsOf(skills, target).filter(s => !printed.has(s) && printed.add(s))
     .map(s => tag('seam', { name: s.name, extends: target, path: s.file }, s.body));
   const out = [];
   for (const s of calledSkills(hook, skills)) {
-    const parts = [];
+    const parts = [], printed = new Set();
     for (const target of s.uses) {
       const file = harnessFiles.find(h => h.name === target);
       if (file) parts.push(tag('harness-file', { name: target }, parse(file.file).body));
-      parts.push(...seams(target));
+      parts.push(...seams(target, printed));
     }
-    parts.push(...seams(s.name));
+    parts.push(...seams(s.name, printed));
     if (parts.length) out.push(tag('skill', { name: s.name }, parts.join('\n\n')));
     if (!opts.tested) out.push(codeWord(event, s.name));
   }

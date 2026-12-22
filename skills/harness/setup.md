@@ -9,7 +9,8 @@ the person approves the write.
    settings, then write it. Session start, subagent start and after
    compaction run `load session --instructions <absolute path of this
    folder's AGENTS.md>`; every tool call and every typed prompt runs
-   `load skill`, which itself finds the skill called, typed or read. Every
+   `load skill`, which itself finds the skill called, typed or read (in a
+   shell command, by the literal path of its SKILL.md). Every
    command calls `load` by its absolute path under this folder's
    `.agents/skills/harness/`. Make this folder's `AGENTS.md` the agent's
    own instructions where the agent doesn't read it there (Claude Code:

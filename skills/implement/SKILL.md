@@ -11,13 +11,13 @@ license: MIT
 # Implement
 
 1. Read the ticket: state its outcome, criteria and checks. Start only a
-   ready ticket whose blockers are all closed or retired as accepted;
-   otherwise say what is missing. A ticket already in progress resumes on
-   its change request, with any result a person has given since. Where a
-   change request, the ticket's or a blocker's, is already accepted, close
-   its ticket (step 7) first.
+   ready ticket that can start, as the Tasks seam says; otherwise say what
+   is missing. A ticket already in progress resumes on its change request,
+   with any result a person has given since; if that request is already
+   accepted, go to step 7.
 2. Start: set it in progress and open or resume its change request, which
-   names the ticket and where no one else writes.
+   names the ticket and where no one else writes. A ticket that changes no
+   Source is proven and accepted on the ticket itself.
 3. Plan how each check is built, and the parts. For each part, weigh
    existing code, an established tool and building it, and choose the
    least total debt; log the reason. Parts built in parallel are
@@ -31,13 +31,12 @@ license: MIT
    person's result.
 6. Hand over: have `verify` post that verdict on the change request, and
    log the Outcome (what was built and found, the decisions and their
-   reasons, readable without anything the work created),
-   linking the verdict and listing first what the person must judge and
-   each edge case found that no criterion covers, left unhandled. Each
-   finding outside the ticket becomes a ticket in backlog. Where the
-   verdict waits for a person, send them now what to do or judge and the
-   expected result; the ticket stays in progress, and their answer resumes
-   step 5.
+   reasons, readable without anything the work created), linking the
+   verdict and listing first each edge case found that no criterion covers,
+   left unhandled. Each finding outside the ticket becomes a ticket in
+   backlog. Where the verdict waits for a person, send them now what to do
+   or judge and the expected result; the ticket stays in progress, and
+   their answer resumes step 5.
 7. Close, once the change request is accepted: tick the criteria, close the
    ticket and remove everything else its work created. Where a rule accepts
    it, accept it and close in the same run.

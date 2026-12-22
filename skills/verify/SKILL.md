@@ -20,10 +20,9 @@ is missing.
    fail: show what failure it detects.
 2. Run every check that has no passed result for this version, base,
    criterion and check in a posted verdict; take the others from it.
-   Inspect each result and its errors in full. For a criterion a person
-   judges or a result only they can produce, keep the evidence available
-   to them: describe it in the verdict and link any visual where the Tasks
-   or Source seam puts it; the result is pending until they give it.
+   Inspect each result and its errors in full. A result only a person can
+   give is pending until they give it: describe the evidence they need in
+   the verdict and link any visual where the Tasks or Source seam puts it.
    Temporary working files stay out of Source.
 3. Standards: read the whole change request against each principle, the
    documented standards of where it lands, and the seams on `implement`.
@@ -31,12 +30,12 @@ is missing.
    principle, standard or seam it breaks.
 4. Verdict: name the version checked and the base it was tested on; then
    each criterion with its check and result, and the standards findings. A
-   missing, failed or unrun check, work beyond the ticket, or a broken
-   principle or standard needs changes. Otherwise, while a person's result
-   is pending, it waits for that person, named with what they must do; with
-   none pending it is ready to accept. List any seam finding for the
-   person. Give the verdict to whoever called; at hand-over, post it on the
-   change request and link it from the ticket.
+   pending result never needs changes. Any other check missing, unrun or
+   failed, a person's rejection, work beyond the ticket, or a broken
+   principle, standard or seam does. Otherwise the verdict waits while a
+   result is pending, naming the person and what they must do; with none
+   pending it is ready to accept. Give it to whoever called; at hand-over,
+   post it on the change request.
 
 A new version, or a changed criterion or check, voids the verdict. A moved
 base leaves it standing once the checks pass on the two joined.

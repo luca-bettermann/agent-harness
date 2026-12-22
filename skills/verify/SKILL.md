@@ -14,7 +14,8 @@ metadata:
 The input is a change request and what it must prove: its ticket, or, for
 one that gathers the work of several tickets, the goal and criteria the
 Tasks seam names, with those tickets' verdicts as evidence. Ask if either
-is missing.
+is missing. Where the work changes no Source, the ticket stands in for the
+change request, and there is no version or base to name.
 
 1. Checks: find each criterion's agreed check. A check must be able to
    fail: show what failure it detects.

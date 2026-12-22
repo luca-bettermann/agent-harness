@@ -16,8 +16,8 @@ license: MIT
    with any result a person has given since; if that request is already
    accepted, go to step 7.
 2. Start: set it in progress and open or resume its change request, which
-   names the ticket and where no one else writes. A ticket that changes no
-   Source is proven and accepted on the ticket itself.
+   names the ticket and where no one else writes. Where the work changes
+   no Source, the ticket itself stands in for the change request.
 3. Plan how each check is built, and the parts. For each part, weigh
    existing code, an established tool and building it, and choose the
    least total debt; log the reason. Parts built in parallel are

@@ -24,8 +24,8 @@ recommend:
   what happens to its change request;
 - each remaining ticket's state, and the order of the ready ones.
 
-To close, tick the criteria of accepted work, log the outcome or reason,
-and remove what the work created.
+To close, tick the criteria of accepted work, log the outcome or reason
+with what the work found, and remove everything else it created.
 
 Done also when every ticket picked has the cut and state the person
 decided, and the ready ones their order.

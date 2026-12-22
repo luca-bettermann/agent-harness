@@ -43,12 +43,14 @@ Names: entry point.
 
 ## Tasks
 - Use as few tickets as the outcomes need, one per result a person can
-  accept on its own. Before a ticket is ready, its acceptance criteria, each with its check, prove that
-  outcome as a whole; the agent working it divides the parts.
+  accept on its own. Before a ticket is ready, its acceptance criteria,
+  each with its check, prove that outcome as a whole; the agent working it
+  divides the parts.
 - Tickets are transient: nothing outside Tasks needs a ticket to be
-  understood. When a ticket closes, whatever the result, what its work
-  created is removed; what may last stays until it has a home, and only
-  then is the ticket retired.
+  understood. The ticket keeps what its work found. When it closes,
+  whatever the result, everything else the work created, except an
+  accepted change, is removed. Once what lasts has a home, the ticket is
+  retired.
 
 Names: what one outcome is here.
 States: backlog, to scope, ready, in progress, closed, retired.

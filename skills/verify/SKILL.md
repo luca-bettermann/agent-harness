@@ -29,15 +29,14 @@ is missing.
    documented standards of where it lands, and the seams on `implement`.
    Name anything it changes beyond the ticket, and each finding with the
    principle, standard or seam it breaks.
-4. Verdict: name the version checked, the base it was tested on and the
-   version of the criteria; then each criterion with its check and result,
-   and the standards findings. A missing, failed or unrun check, work
-   beyond the ticket, or a broken principle or standard needs changes.
-   Otherwise, while a person's result is pending, it waits for that
-   person, named with what they must do; with none pending it is ready to
-   accept. List any seam finding for the person. Give the verdict to
-   whoever called; at hand-over, post it on the change request and link it
-   from the ticket.
+4. Verdict: name the version checked and the base it was tested on; then
+   each criterion with its check and result, and the standards findings. A
+   missing, failed or unrun check, work beyond the ticket, or a broken
+   principle or standard needs changes. Otherwise, while a person's result
+   is pending, it waits for that person, named with what they must do; with
+   none pending it is ready to accept. List any seam finding for the
+   person. Give the verdict to whoever called; at hand-over, post it on the
+   change request and link it from the ticket.
 
 A new version, or a changed criterion or check, voids the verdict. A moved
 base leaves it standing once the checks pass on the two joined.

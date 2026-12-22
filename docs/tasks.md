@@ -9,28 +9,22 @@ What is planned: **tickets**. A ticket is one outcome, a result a person can acc
   <img alt="A ticket moves backlog, to scope, ready, in progress, closed, retired. triage, scope and implement move it on; accepting the change request closes it; distill retires it." src="ticket-life-light.svg">
 </picture>
 
-| State | Means | Moved on by |
-| --- | --- | --- |
-| backlog | captured, not yet decided | `triage`, when it is wanted |
-| to scope | wanted, not yet cut | `scope` |
-| ready | criteria and checks approved | `implement` |
-| in progress | being built in its change request | its change request being accepted |
-| closed | accepted, or dropped with a reason; what its work created is removed | `distill` |
-| retired | distilled; keeps whether it was accepted or dropped | — |
+| State | Moved on by |
+| --- | --- |
+| backlog | `triage`, when it is wanted |
+| to scope | `scope` |
+| ready | `implement` |
+| in progress | its change request being accepted |
+| closed | `distill` |
+| retired | — |
 
 Any skill can **create** a ticket in backlog with a one-line outcome, so nothing found along the way is lost.
 
-## Who closes a ticket
+## Closing
 
-Closing is one act: the outcome or reason is logged, the state is set, and what the work created is removed. Only what may still last stays, until `distill` has given it a home.
+Whoever accepts a change request, or is told to drop the ticket, closes it: the agent that accepts under your rule closes in the same run. When you accept with no agent running, the next `implement` that meets the ticket, or the next `triage`, closes it.
 
-| What happened | Who closes, and when |
-| --- | --- |
-| an agent accepts under your rule | that agent, in `implement`, right after |
-| you accept while an agent is running | that agent |
-| you accept, or close a ticket yourself, with no agent running | the next `implement` on it or on a ticket it blocks, or the next `triage` |
-| the ticket is dropped or a duplicate | the agent you tell, or `triage` |
-| the tracker retires a ticket on its own | the next `triage` removes what is left |
+The ticket keeps what the work found, in its log and Outcome. Everything else the work created (branches, folders, prototypes) is removed at once, so nobody has to judge what may last; `distill` decides that later, from the ticket and the accepted change.
 
 ## Planning at three depths
 

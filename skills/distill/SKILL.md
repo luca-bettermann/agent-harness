@@ -18,11 +18,11 @@ license: MIT
 3. Plan each item's home: a page to revise, or a new page for a new
    concept. A decision about Source is linked where it lives in Source; for
    one missing there, propose a ticket in to scope; its source ticket stays
-   unretired until it lands. Show the plan, with what will be removed;
+   unretired until it lands. Show the plan, with the tickets it retires;
    the person approves, in rounds.
 4. Write the plan; link no ticket.
-5. For every closed ticket whose items are all decided and, where
-   approved, in their home: remove what was kept for them, then retire it.
+5. Retire every closed ticket whose items are all decided and, where
+   approved, in their home.
 
 Done when every input is accounted for (each approved item in its one
 home, each declined item named), every new page is reachable from the

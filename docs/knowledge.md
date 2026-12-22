@@ -16,4 +16,4 @@ What is known: **references** (sources as received, or links to where they live)
 
 ## What it is not
 
-A log of events by date, or a copy of what Source already says. Docs that change with the code live in Source; Knowledge holds what spans or outlives one part of it.
+A log of events by date, or a copy of what Source already says.

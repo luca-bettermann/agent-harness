@@ -428,3 +428,27 @@ test('a failing load still tells the model, in a warnings block, and exits 0', (
   assert.equal(r.status, 0);
   assert.match(r.text, /^<harness-warnings>\n- load failed: /);
 });
+
+test('a heading inside a fenced example fills no slot, and a fenced Buckets block is no block', () => {
+  const body = ['Marker: MK-SOURCE.', '', ...SLOTS.Source.filter(s => s !== 'Operation: accept').flatMap(s => [`## ${s}`, '', '```sh', 'run it', '```', '']),
+    'An example:', '', '````md', '```', '## Operation: accept', '', 'How.', '```', '````', ''].join('\n');
+  assert.deepEqual(warns(project({ own: { 'git-flow': { body } } })), ['- Source: no selected seam fills "Operation: accept"']);
+  const fenced = project({ instructions: `# Project\n\n\`\`\`\n${BUCKETS}\n\`\`\`\n` });
+  assert.deepEqual(warns(fenced), [`- no Buckets block in ${fenced}/AGENTS.md`]);
+});
+
+test('a seam selected twice, or reached twice by one skill, is printed once', () => {
+  const instructions = BUCKETS.replace('(seams: git-flow)', '(seams: git-flow, git-flow, wiki)');
+  const proj = project({ instructions, own: { both: { extendz: 'implement verify' } } });
+  assert.deepEqual(seamNames(session(proj, ['--tested'], payload('claude-session-startup', proj)).text), ['wiki', 'tracker', 'git-flow']);
+  const { text } = run(proj, ['skill', '--tested'], payload('claude-posttooluse-skill', proj, { tool_input: { skill: 'verify' } }));
+  assert.deepEqual(seamNames(text), ['both', 'tdd', 'fresh-eyes']);
+});
+
+test('a shell command counts by the literal paths in it: an echoed one does, a brace-expanded one does not', () => {
+  const proj = project();
+  const names = command => seamNames(run(proj, ['skill', '--tested'],
+    payload('codex-pretooluse-bash', proj, { tool_input: { command } }), { agent: '.agents' }).text);
+  assert.deepEqual(names('echo .agents/skills/implement/SKILL.md'), ['tdd']);
+  assert.deepEqual(names('cat .agents/skills/{implement,demo}/SKILL.md'), []);
+});

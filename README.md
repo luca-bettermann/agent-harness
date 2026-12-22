@@ -92,7 +92,7 @@ Pick one folder for the harness: your home folder, so every session gets it wher
 
 After that, nothing is asked for: every session started in that folder loads the principles and your seams by itself, and each skill brings its seams when it is used.
 
-To upgrade, run `npx skills@1.11.0 update -p --source luca-bettermann/agent-harness --discover` in the same folder; the folder's own seams stay. Coming from v0.1, which installed globally, remove its old skills first.
+To upgrade, run `npx skills@1.11.0 update -p --source luca-bettermann/agent-harness --discover` in the same folder; the folder's own seams stay. Coming from the earlier `agent-harness-v0`, which installed globally, remove its old skills first.
 
 ## Develop
 

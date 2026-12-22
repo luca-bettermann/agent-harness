@@ -20,7 +20,7 @@ Choices whose reason the text doesn't show, and what was dropped. A changed deci
 - **No word limit on any skill.** Added text has to pay for itself, as Least debt says.
 - **No CI here.** `npm test` runs before a release.
 
-## Dropped since v0.1
+## Dropped from agent-harness-v0
 
 - `close`, `promote`, `setup-agent-harness`: now part of `implement` and `triage`, `distill`, and `setup.md`.
 - Grilling, mapping and ticket-cutting skills: the three depths of `scope`.

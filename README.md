@@ -1,6 +1,6 @@
 # agent-harness
 
-A minimal, agent-agnostic structure for work done by people and coding agents together: three buckets, one page of principles, eight workflows, and seams for everything that is taste. Plain Markdown skills in the [Agent Skills](https://agentskills.io) format, plus one small script that loads them.
+A minimal, agent-agnostic structure for work done by people and coding agents together: three buckets, one page of principles, eight workflows, and seams for everything that is taste. Plain Markdown skills in the [Agent Skills](https://agentskills.io) format, plus one small script that loads them. Tested with Claude Code and Codex only.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/environment-dark.svg">
@@ -67,7 +67,7 @@ A seam is an ordinary skill. It never adds or skips a step. Seams come from any 
 
 Output comes in tagged blocks, warnings first. Until setup is confirmed, each output ends with a code word, which is how the self-test proves every path.
 
-Tested in Claude Code and Codex. Another agent needs hooks at those moments whose input carries the same fields and whose `hookSpecificOutput.additionalContext` reaches the model.
+Another agent needs hooks at those moments whose input carries the same fields and whose `hookSpecificOutput.additionalContext` reaches the model.
 
 ## Set up
 
